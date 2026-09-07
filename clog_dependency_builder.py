@@ -40,6 +40,8 @@ CLOG_CACHE_FILE = CACHE_DIR / "clog_items.json"
 RECIPES_CACHE_FILE = CACHE_DIR / "recipes.json"
 ALL_ITEMS_CACHE_FILE = CACHE_DIR / "all_items.json"
 PRICES_MAPPING_CACHE_FILE = CACHE_DIR / "prices_mapping.json"
+STORELINE_CACHE_FILE = CACHE_DIR / "storeline.json"
+DROPSLINE_CACHE_FILE = CACHE_DIR / "dropsline.json"
 CACHE_MAX_AGE_DAYS = 7
 
 # Page name suffixes for wiki pages that document non-obtainable items
@@ -80,6 +82,27 @@ MANUAL_CANDIDATE_DECISIONS_FILE = Path(__file__).parent / "manual_candidate_deci
 # clog dependency sets for such items, which then propagate automatically
 # through the normal resolver logic.
 MANUAL_DEPENDENCY_OVERRIDES_FILE = Path(__file__).parent / "manual_dependency_overrides.json"
+
+# Manual recipe additions file
+# The wiki's recipe graph only records the materials consumed by a craft, so
+# one-time ability unlocks are invisible to it. Bloodbark and swampbark armour
+# are the motivating case: the wiki recipe is just "splitbark piece + runes",
+# but in game you must first read a Runescroll of bloodbark / swampbark, and
+# the shade chest that drops those scrolls drops the Bloody notes / Tree
+# wizards' journal (both clog items) until you have read one. So the true gate
+# is a clog item that never appears in any recipe. This file patches the recipe
+# graph before resolution, with two operations:
+#   "recipes"         - define recipes for an item the wiki graph has none for
+#                       (otherwise it looks like a free base material)
+#   "extra_materials" - append a material to every existing recipe of an item
+#   "ignore_drop_sources" - keep the item out of the drop-obtainable exemption,
+#                       for items whose wiki drop table is only reachable once
+#                       a clog item has been obtained (the shade chest drops
+#                       the runescroll only after the book has been read)
+# Modelling these as recipe edges rather than as fixed dependency sets means
+# min-set selection, the redundancy prune, craftable_from and the drop-free
+# resolution pass all pick them up without special-casing.
+MANUAL_RECIPE_ADDITIONS_FILE = Path(__file__).parent / "manual_recipe_additions.json"
 
 # Variant patterns for items that don't have explicit recipes
 # Format: (base_pattern, variant_pattern, description)
@@ -284,6 +307,75 @@ class OSRSWikiClient:
         self.cache.save_cache(RECIPES_CACHE_FILE, all_recipes)
         print(f"  Total recipes: {len(all_recipes)}")
         return all_recipes
+
+    def _fetch_bucket_all(self, bucket: str, fields: List[str], label: str) -> List[dict]:
+        """Page through an entire Bucket API table."""
+        rows = []
+        offset = 0
+        batch_size = 500
+        select = ",".join(f"'{f}'" for f in fields)
+
+        while True:
+            self._rate_limit()
+            query = f"bucket('{bucket}').select({select}).offset({offset}).limit({batch_size}).run()"
+            response = self.session.get(
+                WIKI_API_BASE,
+                params={"action": "bucket", "query": query, "format": "json"}
+            )
+            response.raise_for_status()
+
+            batch = response.json().get("bucket", [])
+            if not batch:
+                break
+
+            rows.extend(batch)
+            print(f"  Fetched {len(rows)} {label}...")
+            offset += batch_size
+
+        return rows
+
+    def fetch_shop_lines(self, force_refresh: bool = False) -> List[dict]:
+        """Fetch every shop stock line, using cache if available.
+
+        Backs the "shop-buyable" restriction exemption: buying an item from a
+        shop generally does not credit the collection log, so a player can
+        legitimately own an item the plugin would otherwise restrict.
+        """
+        if not force_refresh and self.cache.is_cache_valid(STORELINE_CACHE_FILE):
+            print("Loading shop lines from cache...")
+            cached = self.cache.load_cache(STORELINE_CACHE_FILE)
+            print(f"  Loaded {len(cached)} shop lines from cache")
+            return cached
+
+        print("Fetching shop data from wiki...")
+        rows = self._fetch_bucket_all(
+            "storeline", ["sold_item", "sold_by", "store_currency"], "shop lines"
+        )
+        self.cache.save_cache(STORELINE_CACHE_FILE, rows)
+        print(f"  Total shop lines: {len(rows)}")
+        return rows
+
+    def fetch_drop_lines(self, force_refresh: bool = False) -> List[dict]:
+        """Fetch every monster/reward drop line, using cache if available.
+
+        Backs the "drop-obtainable" restriction exemption: a derived item that
+        drops directly from a monster can be obtained without any collection
+        log unlock, even when all of its recipes need one.
+        """
+        if not force_refresh and self.cache.is_cache_valid(DROPSLINE_CACHE_FILE):
+            print("Loading drop lines from cache...")
+            cached = self.cache.load_cache(DROPSLINE_CACHE_FILE)
+            print(f"  Loaded {len(cached)} drop lines from cache")
+            return cached
+
+        print("Fetching drop data from wiki...")
+        # item_name only: we care that an item drops, not what drops it. Every
+        # row carries a source anyway, so pulling drop_json would just add ~16MB
+        # of cache and 40k JSON parses per run for a value nothing reads.
+        rows = self._fetch_bucket_all("dropsline", ["item_name"], "drop lines")
+        self.cache.save_cache(DROPSLINE_CACHE_FILE, rows)
+        print(f"  Total drop lines: {len(rows)}")
+        return rows
 
     def fetch_all_items_batch(self, offset: int = 0, limit: int = 500) -> List[dict]:
         """Fetch a batch of item names from the Bucket API."""
@@ -527,10 +619,25 @@ class OSRSWikiClient:
 class DependencyResolver:
     """Resolves collection log dependencies for items."""
 
-    def __init__(self, clog_items: Dict[int, Item]):
+    def __init__(self, clog_items: Dict[int, Item], free_names: Optional[Set[str]] = None):
         self.clog_items = clog_items
         self.clog_names = {item.name.lower(): item_id for item_id, item in clog_items.items()}
         self.dependency_overrides = load_manual_dependency_overrides()
+
+        # Item names (lowercase) to treat as freely obtainable regardless of what
+        # their recipes need - used for the drop-obtainable resolution pass. Clog
+        # items are filtered out defensively: a clog item is restricted precisely
+        # because it is in the log, however else it can be obtained.
+        self.free_names: Set[str] = {
+            n for n in (free_names or set()) if n not in self.clog_names
+        }
+
+        # Names of non-clog items that are just another state of a clog item
+        # (e.g. "Pharaoh's sceptre" for the clog's "Pharaoh's sceptre
+        # (uncharged)"). Populated by build_variant_relationships phase 1.
+        # These must never be treated as freely drop-obtainable: getting one
+        # from a drop IS the act that fills the collection log slot.
+        self.clog_variant_names: Set[str] = set()
 
         # Store recipes as list of recipes per item (not merged)
         # output_name -> [recipe1_materials, recipe2_materials, ...]
@@ -578,6 +685,48 @@ class DependencyResolver:
         multi_recipe = sum(1 for recipes in self.recipes_by_item.values() if len(recipes) > 1)
         print(f"  Items with multiple recipes: {multi_recipe}")
 
+    def apply_manual_recipe_additions(self, additions: Dict[str, dict]):
+        """
+        Patch the recipe graph with manually-specified edges.
+
+        Must run after build_recipe_graph() and before any resolution, so that
+        the added edges propagate through the normal dependency walk. See
+        MANUAL_RECIPE_ADDITIONS_FILE for why these can't come from the wiki.
+        """
+        if not additions:
+            return
+
+        print("Applying manual recipe additions...")
+        defined = 0
+        extended = 0
+
+        for item_name, entry in additions.items():
+            recipes = entry.get("recipes", [])
+            if recipes:
+                if item_name in self.recipes_by_item:
+                    print(f"  Warning: '{item_name}' already has recipes in the wiki graph; "
+                          f"manual 'recipes' replaces them")
+                self.recipes_by_item[item_name] = [list(r) for r in recipes]
+                defined += 1
+
+            extra_materials = entry.get("extra_materials", [])
+            if not extra_materials:
+                continue
+
+            existing = self.recipes_by_item.get(item_name)
+            if not existing:
+                print(f"  Warning: '{item_name}' has no recipes to extend; "
+                      f"'extra_materials' ignored")
+                continue
+
+            for recipe in existing:
+                for material in extra_materials:
+                    if material not in recipe:
+                        recipe.append(material)
+            extended += 1
+
+        print(f"  Defined {defined} recipes, extended {extended} items")
+
     def build_variant_relationships(self, primary_ids: Dict[str, int], all_ids: Dict[str, List[int]]):
         """
         Build relationships between base items and their variants.
@@ -598,7 +747,9 @@ class DependencyResolver:
         # Phase 1: Handle variants of clog items
         for clog_id, clog_item in self.clog_items.items():
             clog_name = clog_item.name.lower()
-            added, updated = self._process_variant_patterns(clog_name, all_ids)
+            added, updated = self._process_variant_patterns(
+                clog_name, all_ids, record_variants=self.clog_variant_names
+            )
             variants_added += added
             variants_updated += updated
 
@@ -628,13 +779,19 @@ class DependencyResolver:
 
         print(f"  Total: Added {variants_added} variant items, updated {variants_updated} existing items")
 
-    def _process_variant_patterns(self, base_name: str, all_ids: Dict[str, List[int]]) -> Tuple[int, int]:
+    def _process_variant_patterns(
+        self,
+        base_name: str,
+        all_ids: Dict[str, List[int]],
+        record_variants: Optional[Set[str]] = None
+    ) -> Tuple[int, int]:
         """
         Process variant patterns for a single base item.
 
         Args:
             base_name: The base item name to find variants for
             all_ids: Dict mapping item_name (lowercase) -> list of all item IDs (includes untradeable variants)
+            record_variants: If given, every matched variant name is added to this set
 
         Returns tuple of (variants_added, variants_updated)
         """
@@ -665,6 +822,9 @@ class DependencyResolver:
             # Check if variant is the same as base (skip if so)
             if variant_name == base_name:
                 continue
+
+            if record_variants is not None:
+                record_variants.add(variant_name)
 
             # Check if variant already has a recipe
             if variant_name in self.recipes_by_item:
@@ -750,6 +910,12 @@ class DependencyResolver:
             result = {self.clog_names[item_name_lower]}
             self._min_dep_cache[item_name_lower] = (result, 0)
             return result
+
+        # Obtainable outside the recipe graph (e.g. a direct monster drop), so
+        # no combination of clog items is required to get one
+        if item_name_lower in self.free_names:
+            self._min_dep_cache[item_name_lower] = (set(), -1)
+            return set()
 
         # Manual override for items the recipe graph misrepresents as free
         # base materials (see MANUAL_DEPENDENCY_OVERRIDES_FILE)
@@ -875,6 +1041,12 @@ class DependencyResolver:
             result = [frozenset({self.clog_names[item_name_lower]})]
             self._all_dep_sets_cache[item_name_lower] = result
             return result
+
+        # Obtainable outside the recipe graph (e.g. a direct monster drop), so
+        # no combination of clog items is required to get one
+        if item_name_lower in self.free_names:
+            self._all_dep_sets_cache[item_name_lower] = []
+            return []
 
         # Manual override for items the recipe graph misrepresents as free
         # base materials (see MANUAL_DEPENDENCY_OVERRIDES_FILE)
@@ -1250,6 +1422,61 @@ def load_manual_dependency_overrides() -> Dict[str, List[frozenset]]:
         return {}
 
 
+def build_shop_buyable_names(shop_lines: List[dict]) -> Set[str]:
+    """
+    Item names (lowercase) that some shop stocks.
+
+    Only membership matters - which shop and what it charges is wiki territory,
+    and the plugin only needs to know whether a shop route exists at all.
+    """
+    return {
+        (line.get("sold_item") or "").strip().lower()
+        for line in shop_lines
+        if (line.get("sold_item") or "").strip() and (line.get("sold_by") or "").strip()
+    }
+
+
+def build_drop_obtainable_names(drop_lines: List[dict]) -> Set[str]:
+    """Item names (lowercase) that drop from something."""
+    return {
+        (line.get("item_name") or "").strip().lower()
+        for line in drop_lines
+        if (line.get("item_name") or "").strip()
+    }
+
+
+def load_manual_recipe_additions() -> Dict[str, dict]:
+    """
+    Load manual recipe graph patches from manual_recipe_additions.json.
+
+    Returns a dict mapping item name (lowercase) -> {"recipes": [[material, ...], ...],
+    "extra_materials": [material, ...]}, with material names lowercased to match
+    the recipe graph's convention. See MANUAL_RECIPE_ADDITIONS_FILE.
+    """
+    if not MANUAL_RECIPE_ADDITIONS_FILE.exists():
+        return {}
+
+    try:
+        with open(MANUAL_RECIPE_ADDITIONS_FILE, 'r') as f:
+            raw = json.load(f)
+    except Exception as e:
+        print(f"  Warning: Failed to load {MANUAL_RECIPE_ADDITIONS_FILE}: {e}")
+        return {}
+
+    additions = {}
+    for name, entry in raw.items():
+        additions[name.lower()] = {
+            "recipes": [
+                [m.lower() for m in recipe] for recipe in entry.get("recipes", [])
+            ],
+            "extra_materials": [m.lower() for m in entry.get("extra_materials", [])],
+            "ignore_drop_sources": bool(entry.get("ignore_drop_sources", False)),
+        }
+
+    print(f"  Loaded {len(additions)} manual recipe additions from {MANUAL_RECIPE_ADDITIONS_FILE.name}")
+    return additions
+
+
 def load_manual_recipes() -> Dict[str, dict]:
     """
     Load manually-defined derived items from manual_recipes.json.
@@ -1502,6 +1729,10 @@ def compute_output_diff(old_output: Optional[dict], new_output: dict) -> dict:
     are ignored) and return a structured diff used both to write
     CHANGELOG.md entries and to decide the auto version bump.
 
+    Every restriction-affecting field must be compared here, or a release that
+    only moves those fields will silently produce no CHANGELOG entry and no
+    version bump.
+
     old_output may be None (bootstrap: no previous file on disk yet).
     """
     diff = {
@@ -1533,6 +1764,8 @@ def compute_output_diff(old_output: Optional[dict], new_output: dict) -> dict:
         new_cf = _normalize_dep_sets(new_e.get("craftable_from"))
         if old_cf != new_cf:
             changes["craftable_from"] = (old_cf, new_cf)
+        if bool(old_e.get("shop_buyable")) != bool(new_e.get("shop_buyable")):
+            changes["shop_buyable"] = (bool(old_e.get("shop_buyable")), bool(new_e.get("shop_buyable")))
         if changes:
             diff["collectionLogItems"]["changed"].append(
                 {"id": cid, "name": new_e.get("name", old_e.get("name", "")), "changes": changes}
@@ -1552,6 +1785,18 @@ def compute_output_diff(old_output: Optional[dict], new_output: dict) -> dict:
         new_deps = _normalize_dep_sets(new_e.get("clog_dependencies"))
         if old_deps != new_deps:
             changes["clog_dependencies"] = (old_deps, new_deps)
+        # An absent drop-free list means "same as clog_dependencies", which is
+        # a different statement from an empty one ("unrestricted"), so compare
+        # presence too rather than normalising both to [].
+        old_df = old_e.get("clog_dependencies_drop_free")
+        new_df = new_e.get("clog_dependencies_drop_free")
+        if (old_df is None) != (new_df is None) or _normalize_dep_sets(old_df) != _normalize_dep_sets(new_df):
+            changes["clog_dependencies_drop_free"] = (
+                _normalize_dep_sets(old_df) if old_df is not None else None,
+                _normalize_dep_sets(new_df) if new_df is not None else None,
+            )
+        if bool(old_e.get("drop_obtainable")) != bool(new_e.get("drop_obtainable")):
+            changes["drop_obtainable"] = (bool(old_e.get("drop_obtainable")), bool(new_e.get("drop_obtainable")))
         if changes:
             diff["derivedItems"]["changed"].append({"name": name, "changes": changes})
 
@@ -1621,10 +1866,16 @@ def generate_output_json(
     all_ids: Dict[str, List[int]],
     tradeable_names: Set[str],
     output_path: str = "clog_restrictions.json",
-    set_version: Optional[str] = None
+    set_version: Optional[str] = None,
+    shop_buyable_names: Optional[Set[str]] = None,
+    drop_obtainable_names: Optional[Set[str]] = None,
+    drop_free_resolver: Optional[DependencyResolver] = None
 ):
     """Generate the final JSON output for the RuneLite plugin."""
     print(f"\nGenerating output JSON: {output_path}")
+
+    shop_buyable_names = shop_buyable_names or set()
+    drop_obtainable_names = drop_obtainable_names or set()
 
     # Read the previous run's output (if any) before it gets overwritten, so
     # we can diff against it for the CHANGELOG.md entry and the auto
@@ -1645,6 +1896,9 @@ def generate_output_json(
     multi_id_items = 0
     no_id_items = 0
     redundant_untradeable_items = 0
+    drop_free_unrestricted = 0
+    drop_free_reduced = 0
+    clog_items_with_shops = 0
 
     for output_name in resolver.recipes_by_item.keys():
         # Skip if this item is itself a clog item
@@ -1700,6 +1954,26 @@ def generate_output_json(
                     "clog_dependencies": [sorted(list(s)) for s in all_dep_sets]
                 }
 
+                # What this item needs when items with their own drop source
+                # count as freely obtainable. The plugin can't work this out
+                # itself - the recipe graph isn't in the output file - so ship
+                # the answer alongside the default one and let the
+                # "Restrict Drop-Obtainable Items" toggle pick between them.
+                # Omitted when it makes no difference.
+                if drop_free_resolver is not None:
+                    drop_free_sets = drop_free_resolver.find_all_minimum_clog_dependency_sets(output_name)
+                    if set(drop_free_sets) != set(all_dep_sets):
+                        item_entry["clog_dependencies_drop_free"] = [
+                            sorted(list(s)) for s in drop_free_sets
+                        ]
+                        if not drop_free_sets:
+                            drop_free_unrestricted += 1
+                        else:
+                            drop_free_reduced += 1
+
+                if output_name in drop_obtainable_names:
+                    item_entry["drop_obtainable"] = True
+
                 if len(item_ids) > 1:
                     multi_id_items += 1
 
@@ -1751,6 +2025,13 @@ def generate_output_json(
             "all_ids": all_item_ids
         }
 
+        # Some shop stocks this item. Buying from a shop generally does not
+        # credit the collection log, so the plugin's Shop-Buyable unlock rule
+        # can treat it as obtainable without the unlock.
+        if item_name_lower in shop_buyable_names:
+            clog_item_entry["shop_buyable"] = True
+            clog_items_with_shops += 1
+
         # Check if this clog item can be crafted from other clog items
         # This enables "effective unlocking" - e.g., having Uncut onyx effectively unlocks Onyx
         craftable_from = find_clog_crafting_recipes(item_name_lower, resolver)
@@ -1762,6 +2043,9 @@ def generate_output_json(
 
     print(f"  Clog items with variant IDs (non-clog): {clog_items_with_extra_ids}")
     print(f"  Clog items craftable from other clogs: {clog_items_with_crafting}")
+    print(f"  Clog items buyable from a shop: {clog_items_with_shops}")
+    print(f"  Derived items unrestricted when drops count: {drop_free_unrestricted}")
+    print(f"  Derived items with fewer deps when drops count: {drop_free_reduced}")
 
     # Load and add manual recipes
     manual_recipes = load_manual_recipes()
@@ -1799,7 +2083,10 @@ def generate_output_json(
             "derived_items_without_ids": no_id_items,
             "redundant_untradeable_items_pruned": redundant_untradeable_items + redundant_manual_recipes,
             "clog_items_with_multiple_ids": clog_items_with_extra_ids,
-            "clog_items_craftable_from_other_clogs": clog_items_with_crafting
+            "clog_items_craftable_from_other_clogs": clog_items_with_crafting,
+            "clog_items_shop_buyable": clog_items_with_shops,
+            "derived_items_unrestricted_if_drops_free": drop_free_unrestricted,
+            "derived_items_reduced_if_drops_free": drop_free_reduced
         },
         "collectionLogItems": clog_items_output,
         "derivedItems": derived_items
@@ -1841,11 +2128,36 @@ def main():
     clog_items = wiki_client.fetch_collection_log_items(force_refresh=args.refresh_cache)
     recipes = wiki_client.fetch_all_recipes(force_refresh=args.refresh_cache)
     primary_ids, all_ids, page_ids, tradeable_names = wiki_client.fetch_all_items(force_refresh=args.refresh_cache)
+    shop_lines = wiki_client.fetch_shop_lines(force_refresh=args.refresh_cache)
+    drop_lines = wiki_client.fetch_drop_lines(force_refresh=args.refresh_cache)
+
+    shop_buyable_names = build_shop_buyable_names(shop_lines)
+    drop_obtainable_names = build_drop_obtainable_names(drop_lines)
+    print(f"  Items sold in shops: {len(shop_buyable_names)}")
+    print(f"  Items with a drop source: {len(drop_obtainable_names)}")
 
     # Build resolver
+    recipe_additions = load_manual_recipe_additions()
+    drop_source_exclusions = {
+        name for name, entry in recipe_additions.items() if entry.get("ignore_drop_sources")
+    }
+
     resolver = DependencyResolver(clog_items)
     resolver.build_recipe_graph(recipes)
+    resolver.apply_manual_recipe_additions(recipe_additions)
     resolver.build_variant_relationships(primary_ids, all_ids)  # Pass both primary and all IDs for variant lookup
+
+    # Second resolver over the same (already patched) recipe graph, with every
+    # drop-obtainable non-clog item treated as free. Its answers ship alongside
+    # the default ones so the plugin's drop toggle can switch between them
+    # without needing the recipe graph. Sharing the graph rather than rebuilding
+    # it keeps the two passes guaranteed identical apart from free_names.
+    drop_free_names = drop_obtainable_names - resolver.clog_variant_names - drop_source_exclusions
+    drop_free_resolver = DependencyResolver(clog_items, free_names=drop_free_names)
+    drop_free_resolver.recipes_by_item = resolver.recipes_by_item
+    print(f"  Drop-obtainable items treated as free: {len(drop_free_names)} "
+          f"(excluded {len(resolver.clog_variant_names & drop_obtainable_names)} clog variants, "
+          f"{len(drop_source_exclusions & drop_obtainable_names)} manual)")
 
     if args.visualize:
         visualize_item(resolver, args.visualize, clog_items)
@@ -1854,7 +2166,13 @@ def main():
             manual_recipes = load_manual_recipes()
             review_manual_candidates(resolver, primary_ids, all_ids, page_ids, clog_items, manual_recipes)
 
-        generate_output_json(clog_items, resolver, primary_ids, all_ids, tradeable_names, args.output, args.set_version)
+        generate_output_json(
+            clog_items, resolver, primary_ids, all_ids, tradeable_names,
+            args.output, args.set_version,
+            shop_buyable_names=shop_buyable_names,
+            drop_obtainable_names=drop_obtainable_names,
+            drop_free_resolver=drop_free_resolver
+        )
 
 
 if __name__ == "__main__":

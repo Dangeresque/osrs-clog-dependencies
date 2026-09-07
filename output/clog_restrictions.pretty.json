@@ -1,15 +1,18 @@
 {
-  "version": "1.5.1",
-  "generated": "2026-09-05 11:41:52",
+  "version": "1.6.0",
+  "generated": "2026-09-07 22:14:33",
   "stats": {
     "total_clog_items": 1717,
-    "total_derived_items": 628,
+    "total_derived_items": 630,
     "items_with_clog_free_recipes": 3294,
     "derived_items_with_multiple_ids": 50,
     "derived_items_without_ids": 48,
     "redundant_untradeable_items_pruned": 274,
     "clog_items_with_multiple_ids": 93,
-    "clog_items_craftable_from_other_clogs": 33
+    "clog_items_craftable_from_other_clogs": 33,
+    "clog_items_shop_buyable": 194,
+    "derived_items_unrestricted_if_drops_free": 20,
+    "derived_items_reduced_if_drops_free": 10
   },
   "collectionLogItems": {
     "1249": {
@@ -659,7 +662,8 @@
       ],
       "all_ids": [
         2997
-      ]
+      ],
+      "shop_buyable": true
     },
     "3057": {
       "name": "Mime mask",
@@ -1194,7 +1198,8 @@
       ],
       "all_ids": [
         4207
-      ]
+      ],
+      "shop_buyable": true
     },
     "4503": {
       "name": "Decorative sword",
@@ -1473,7 +1478,8 @@
       ],
       "all_ids": [
         4740
-      ]
+      ],
+      "shop_buyable": true
     },
     "4745": {
       "name": "Torag's helm",
@@ -1635,7 +1641,8 @@
       ],
       "all_ids": [
         6522
-      ]
+      ],
+      "shop_buyable": true
     },
     "6523": {
       "name": "Toktz-xil-ak",
@@ -1644,7 +1651,8 @@
       ],
       "all_ids": [
         6523
-      ]
+      ],
+      "shop_buyable": true
     },
     "6524": {
       "name": "Toktz-ket-xil",
@@ -1653,7 +1661,8 @@
       ],
       "all_ids": [
         6524
-      ]
+      ],
+      "shop_buyable": true
     },
     "6525": {
       "name": "Toktz-xil-ek",
@@ -1662,7 +1671,8 @@
       ],
       "all_ids": [
         6525
-      ]
+      ],
+      "shop_buyable": true
     },
     "6526": {
       "name": "Toktz-mej-tal",
@@ -1671,7 +1681,8 @@
       ],
       "all_ids": [
         6526
-      ]
+      ],
+      "shop_buyable": true
     },
     "6528": {
       "name": "Tzhaar-ket-om",
@@ -1680,7 +1691,8 @@
       ],
       "all_ids": [
         6528
-      ]
+      ],
+      "shop_buyable": true
     },
     "6562": {
       "name": "Mud battlestaff",
@@ -1698,7 +1710,8 @@
       ],
       "all_ids": [
         6568
-      ]
+      ],
+      "shop_buyable": true
     },
     "6570": {
       "name": "Fire cape",
@@ -1720,7 +1733,8 @@
       ],
       "all_ids": [
         6571
-      ]
+      ],
+      "shop_buyable": true
     },
     "6573": {
       "name": "Onyx",
@@ -2624,7 +2638,8 @@
       ],
       "all_ids": [
         8839
-      ]
+      ],
+      "shop_buyable": true
     },
     "8840": {
       "name": "Void knight robe",
@@ -2633,7 +2648,8 @@
       ],
       "all_ids": [
         8840
-      ]
+      ],
+      "shop_buyable": true
     },
     "8841": {
       "name": "Void knight mace",
@@ -2642,7 +2658,8 @@
       ],
       "all_ids": [
         8841
-      ]
+      ],
+      "shop_buyable": true
     },
     "8842": {
       "name": "Void knight gloves",
@@ -2651,7 +2668,8 @@
       ],
       "all_ids": [
         8842
-      ]
+      ],
+      "shop_buyable": true
     },
     "8844": {
       "name": "Bronze defender",
@@ -2733,7 +2751,8 @@
       "all_ids": [
         8940,
         28896
-      ]
+      ],
+      "shop_buyable": true
     },
     "8941": {
       "name": "Rum",
@@ -2743,7 +2762,8 @@
       "all_ids": [
         8941,
         28896
-      ]
+      ],
+      "shop_buyable": true
     },
     "8952": {
       "name": "Blue naval shirt",
@@ -2752,7 +2772,8 @@
       ],
       "all_ids": [
         8952
-      ]
+      ],
+      "shop_buyable": true
     },
     "8953": {
       "name": "Green naval shirt",
@@ -2761,7 +2782,8 @@
       ],
       "all_ids": [
         8953
-      ]
+      ],
+      "shop_buyable": true
     },
     "8954": {
       "name": "Red naval shirt",
@@ -2770,7 +2792,8 @@
       ],
       "all_ids": [
         8954
-      ]
+      ],
+      "shop_buyable": true
     },
     "8955": {
       "name": "Brown naval shirt",
@@ -2779,7 +2802,8 @@
       ],
       "all_ids": [
         8955
-      ]
+      ],
+      "shop_buyable": true
     },
     "8956": {
       "name": "Black naval shirt",
@@ -2788,7 +2812,8 @@
       ],
       "all_ids": [
         8956
-      ]
+      ],
+      "shop_buyable": true
     },
     "8957": {
       "name": "Purple naval shirt",
@@ -2797,7 +2822,8 @@
       ],
       "all_ids": [
         8957
-      ]
+      ],
+      "shop_buyable": true
     },
     "8958": {
       "name": "Grey naval shirt",
@@ -2806,7 +2832,8 @@
       ],
       "all_ids": [
         8958
-      ]
+      ],
+      "shop_buyable": true
     },
     "8959": {
       "name": "Blue tricorn hat",
@@ -2815,7 +2842,8 @@
       ],
       "all_ids": [
         8959
-      ]
+      ],
+      "shop_buyable": true
     },
     "8960": {
       "name": "Green tricorn hat",
@@ -2824,7 +2852,8 @@
       ],
       "all_ids": [
         8960
-      ]
+      ],
+      "shop_buyable": true
     },
     "8961": {
       "name": "Red tricorn hat",
@@ -2833,7 +2862,8 @@
       ],
       "all_ids": [
         8961
-      ]
+      ],
+      "shop_buyable": true
     },
     "8962": {
       "name": "Brown tricorn hat",
@@ -2842,7 +2872,8 @@
       ],
       "all_ids": [
         8962
-      ]
+      ],
+      "shop_buyable": true
     },
     "8963": {
       "name": "Black tricorn hat",
@@ -2851,7 +2882,8 @@
       ],
       "all_ids": [
         8963
-      ]
+      ],
+      "shop_buyable": true
     },
     "8964": {
       "name": "Purple tricorn hat",
@@ -2860,7 +2892,8 @@
       ],
       "all_ids": [
         8964
-      ]
+      ],
+      "shop_buyable": true
     },
     "8965": {
       "name": "Grey tricorn hat",
@@ -2869,7 +2902,8 @@
       ],
       "all_ids": [
         8965
-      ]
+      ],
+      "shop_buyable": true
     },
     "8966": {
       "name": "Cutthroat flag",
@@ -2878,7 +2912,8 @@
       ],
       "all_ids": [
         8966
-      ]
+      ],
+      "shop_buyable": true
     },
     "8967": {
       "name": "Gilded smile flag",
@@ -2887,7 +2922,8 @@
       ],
       "all_ids": [
         8967
-      ]
+      ],
+      "shop_buyable": true
     },
     "8968": {
       "name": "Bronze fist flag",
@@ -2896,7 +2932,8 @@
       ],
       "all_ids": [
         8968
-      ]
+      ],
+      "shop_buyable": true
     },
     "8969": {
       "name": "Lucky shot flag",
@@ -2905,7 +2942,8 @@
       ],
       "all_ids": [
         8969
-      ]
+      ],
+      "shop_buyable": true
     },
     "8970": {
       "name": "Treasure flag",
@@ -2914,7 +2952,8 @@
       ],
       "all_ids": [
         8970
-      ]
+      ],
+      "shop_buyable": true
     },
     "8971": {
       "name": "Phasmatys flag",
@@ -2923,7 +2962,8 @@
       ],
       "all_ids": [
         8971
-      ]
+      ],
+      "shop_buyable": true
     },
     "8988": {
       "name": "The stuff",
@@ -2932,7 +2972,8 @@
       ],
       "all_ids": [
         8988
-      ]
+      ],
+      "shop_buyable": true
     },
     "8991": {
       "name": "Blue navy slacks",
@@ -2941,7 +2982,8 @@
       ],
       "all_ids": [
         8991
-      ]
+      ],
+      "shop_buyable": true
     },
     "8992": {
       "name": "Green navy slacks",
@@ -2950,7 +2992,8 @@
       ],
       "all_ids": [
         8992
-      ]
+      ],
+      "shop_buyable": true
     },
     "8993": {
       "name": "Red navy slacks",
@@ -2959,7 +3002,8 @@
       ],
       "all_ids": [
         8993
-      ]
+      ],
+      "shop_buyable": true
     },
     "8994": {
       "name": "Brown navy slacks",
@@ -2968,7 +3012,8 @@
       ],
       "all_ids": [
         8994
-      ]
+      ],
+      "shop_buyable": true
     },
     "8995": {
       "name": "Black navy slacks",
@@ -2977,7 +3022,8 @@
       ],
       "all_ids": [
         8995
-      ]
+      ],
+      "shop_buyable": true
     },
     "8996": {
       "name": "Purple navy slacks",
@@ -2986,7 +3032,8 @@
       ],
       "all_ids": [
         8996
-      ]
+      ],
+      "shop_buyable": true
     },
     "8997": {
       "name": "Grey navy slacks",
@@ -2995,7 +3042,8 @@
       ],
       "all_ids": [
         8997
-      ]
+      ],
+      "shop_buyable": true
     },
     "9007": {
       "name": "Right skull half",
@@ -4051,7 +4099,8 @@
       ],
       "all_ids": [
         10933
-      ]
+      ],
+      "shop_buyable": true
     },
     "10939": {
       "name": "Lumberjack top",
@@ -4061,7 +4110,8 @@
       ],
       "all_ids": [
         10939
-      ]
+      ],
+      "shop_buyable": true
     },
     "10940": {
       "name": "Lumberjack legs",
@@ -4071,7 +4121,8 @@
       ],
       "all_ids": [
         10940
-      ]
+      ],
+      "shop_buyable": true
     },
     "10941": {
       "name": "Lumberjack hat",
@@ -4081,7 +4132,8 @@
       ],
       "all_ids": [
         10941
-      ]
+      ],
+      "shop_buyable": true
     },
     "10976": {
       "name": "Long bone",
@@ -4393,7 +4445,8 @@
       ],
       "all_ids": [
         11663
-      ]
+      ],
+      "shop_buyable": true
     },
     "11664": {
       "name": "Void ranger helm",
@@ -4402,7 +4455,8 @@
       ],
       "all_ids": [
         11664
-      ]
+      ],
+      "shop_buyable": true
     },
     "11665": {
       "name": "Void melee helm",
@@ -4411,7 +4465,8 @@
       ],
       "all_ids": [
         11665
-      ]
+      ],
+      "shop_buyable": true
     },
     "11666": {
       "name": "Void seal(8)",
@@ -4639,7 +4694,8 @@
         27444,
         27446,
         30047
-      ]
+      ],
+      "shop_buyable": true
     },
     "11852": {
       "name": "Graceful cape",
@@ -4669,7 +4725,8 @@
         27447,
         27449,
         30050
-      ]
+      ],
+      "shop_buyable": true
     },
     "11854": {
       "name": "Graceful top",
@@ -4699,7 +4756,8 @@
         27450,
         27452,
         30053
-      ]
+      ],
+      "shop_buyable": true
     },
     "11856": {
       "name": "Graceful legs",
@@ -4729,7 +4787,8 @@
         27453,
         27455,
         30056
-      ]
+      ],
+      "shop_buyable": true
     },
     "11858": {
       "name": "Graceful gloves",
@@ -4759,7 +4818,8 @@
         27456,
         27458,
         30059
-      ]
+      ],
+      "shop_buyable": true
     },
     "11860": {
       "name": "Graceful boots",
@@ -4789,7 +4849,8 @@
         27459,
         27461,
         30062
-      ]
+      ],
+      "shop_buyable": true
     },
     "11891": {
       "name": "Saradomin banner",
@@ -4799,7 +4860,8 @@
       "all_ids": [
         4037,
         11891
-      ]
+      ],
+      "shop_buyable": true
     },
     "11892": {
       "name": "Zamorak banner",
@@ -4809,7 +4871,8 @@
       "all_ids": [
         4039,
         11892
-      ]
+      ],
+      "shop_buyable": true
     },
     "11893": {
       "name": "Decorative armour",
@@ -6805,7 +6868,8 @@
       ],
       "all_ids": [
         12637
-      ]
+      ],
+      "shop_buyable": true
     },
     "12638": {
       "name": "Zamorak halo",
@@ -6814,7 +6878,8 @@
       ],
       "all_ids": [
         12638
-      ]
+      ],
+      "shop_buyable": true
     },
     "12639": {
       "name": "Guthix halo",
@@ -6823,7 +6888,8 @@
       ],
       "all_ids": [
         12639
-      ]
+      ],
+      "shop_buyable": true
     },
     "12642": {
       "name": "Lumberyard teleport",
@@ -6979,7 +7045,8 @@
       ],
       "all_ids": [
         12757
-      ]
+      ],
+      "shop_buyable": true
     },
     "12759": {
       "name": "Green dark bow paint",
@@ -6988,7 +7055,8 @@
       ],
       "all_ids": [
         12759
-      ]
+      ],
+      "shop_buyable": true
     },
     "12761": {
       "name": "Yellow dark bow paint",
@@ -6997,7 +7065,8 @@
       ],
       "all_ids": [
         12761
-      ]
+      ],
+      "shop_buyable": true
     },
     "12763": {
       "name": "White dark bow paint",
@@ -7006,7 +7075,8 @@
       ],
       "all_ids": [
         12763
-      ]
+      ],
+      "shop_buyable": true
     },
     "12769": {
       "name": "Frozen whip mix",
@@ -7015,7 +7085,8 @@
       ],
       "all_ids": [
         12769
-      ]
+      ],
+      "shop_buyable": true
     },
     "12771": {
       "name": "Volcanic whip mix",
@@ -7024,7 +7095,8 @@
       ],
       "all_ids": [
         12771
-      ]
+      ],
+      "shop_buyable": true
     },
     "12798": {
       "name": "Steam staff upgrade kit",
@@ -7033,7 +7105,8 @@
       ],
       "all_ids": [
         12798
-      ]
+      ],
+      "shop_buyable": true
     },
     "12800": {
       "name": "Dragon pickaxe upgrade kit",
@@ -7042,7 +7115,8 @@
       ],
       "all_ids": [
         12800
-      ]
+      ],
+      "shop_buyable": true
     },
     "12802": {
       "name": "Ward upgrade kit",
@@ -7051,7 +7125,8 @@
       ],
       "all_ids": [
         12802
-      ]
+      ],
+      "shop_buyable": true
     },
     "12816": {
       "name": "Pet dark core",
@@ -7115,7 +7190,8 @@
       ],
       "all_ids": [
         12849
-      ]
+      ],
+      "shop_buyable": true
     },
     "12851": {
       "name": "Amulet of the Damned (full)",
@@ -7340,7 +7416,8 @@
       ],
       "all_ids": [
         13226
-      ]
+      ],
+      "shop_buyable": true
     },
     "13227": {
       "name": "Eternal crystal",
@@ -7423,7 +7500,8 @@
       ],
       "all_ids": [
         13258
-      ]
+      ],
+      "shop_buyable": true
     },
     "13259": {
       "name": "Angler top",
@@ -7433,7 +7511,8 @@
       ],
       "all_ids": [
         13259
-      ]
+      ],
+      "shop_buyable": true
     },
     "13260": {
       "name": "Angler waders",
@@ -7443,7 +7522,8 @@
       ],
       "all_ids": [
         13260
-      ]
+      ],
+      "shop_buyable": true
     },
     "13261": {
       "name": "Angler boots",
@@ -7453,7 +7533,8 @@
       ],
       "all_ids": [
         13261
-      ]
+      ],
+      "shop_buyable": true
     },
     "13262": {
       "name": "Abyssal orphan",
@@ -7592,7 +7673,8 @@
       ],
       "all_ids": [
         13353
-      ]
+      ],
+      "shop_buyable": true
     },
     "13357": {
       "name": "Shayzien gloves (1)",
@@ -7844,7 +7926,8 @@
       ],
       "all_ids": [
         13639
-      ]
+      ],
+      "shop_buyable": true
     },
     "13640": {
       "name": "Farmer's boro trousers",
@@ -7854,7 +7937,8 @@
       "all_ids": [
         13640,
         13641
-      ]
+      ],
+      "shop_buyable": true
     },
     "13642": {
       "name": "Farmer's jacket",
@@ -7863,7 +7947,8 @@
       ],
       "all_ids": [
         13642
-      ]
+      ],
+      "shop_buyable": true
     },
     "13644": {
       "name": "Farmer's boots",
@@ -7873,7 +7958,8 @@
       "all_ids": [
         13644,
         13645
-      ]
+      ],
+      "shop_buyable": true
     },
     "13646": {
       "name": "Farmer's strawhat",
@@ -7883,7 +7969,8 @@
       "all_ids": [
         13646,
         13647
-      ]
+      ],
+      "shop_buyable": true
     },
     "13652": {
       "name": "Dragon claws",
@@ -8045,7 +8132,8 @@
       "all_ids": [
         6722,
         19912
-      ]
+      ],
+      "shop_buyable": true
     },
     "19915": {
       "name": "Cyclops head",
@@ -9590,7 +9678,8 @@
         27444,
         27446,
         30047
-      ]
+      ],
+      "shop_buyable": true
     },
     "21064": {
       "name": "Graceful cape",
@@ -9620,7 +9709,8 @@
         27447,
         27449,
         30050
-      ]
+      ],
+      "shop_buyable": true
     },
     "21067": {
       "name": "Graceful top",
@@ -9650,7 +9740,8 @@
         27450,
         27452,
         30053
-      ]
+      ],
+      "shop_buyable": true
     },
     "21070": {
       "name": "Graceful legs",
@@ -9680,7 +9771,8 @@
         27453,
         27455,
         30056
-      ]
+      ],
+      "shop_buyable": true
     },
     "21073": {
       "name": "Graceful gloves",
@@ -9710,7 +9802,8 @@
         27456,
         27458,
         30059
-      ]
+      ],
+      "shop_buyable": true
     },
     "21076": {
       "name": "Graceful boots",
@@ -9740,7 +9833,8 @@
         27459,
         27461,
         30062
-      ]
+      ],
+      "shop_buyable": true
     },
     "21079": {
       "name": "Arcane prayer scroll",
@@ -9758,7 +9852,8 @@
       ],
       "all_ids": [
         21202
-      ]
+      ],
+      "shop_buyable": true
     },
     "21270": {
       "name": "Eternal gem",
@@ -9814,7 +9909,8 @@
       ],
       "all_ids": [
         21298
-      ]
+      ],
+      "shop_buyable": true
     },
     "21301": {
       "name": "Obsidian platebody",
@@ -9823,7 +9919,8 @@
       ],
       "all_ids": [
         21301
-      ]
+      ],
+      "shop_buyable": true
     },
     "21304": {
       "name": "Obsidian platelegs",
@@ -9832,7 +9929,8 @@
       ],
       "all_ids": [
         21304
-      ]
+      ],
+      "shop_buyable": true
     },
     "21343": {
       "name": "Mining gloves",
@@ -9841,7 +9939,8 @@
       ],
       "all_ids": [
         21343
-      ]
+      ],
+      "shop_buyable": true
     },
     "21345": {
       "name": "Superior mining gloves",
@@ -9850,7 +9949,8 @@
       ],
       "all_ids": [
         21345
-      ]
+      ],
+      "shop_buyable": true
     },
     "21387": {
       "name": "Master scroll book (empty)",
@@ -9902,7 +10002,8 @@
       ],
       "all_ids": [
         21541
-      ]
+      ],
+      "shop_buyable": true
     },
     "21637": {
       "name": "Wyvern visage",
@@ -9938,7 +10039,8 @@
       ],
       "all_ids": [
         21649
-      ]
+      ],
+      "shop_buyable": true
     },
     "21664": {
       "name": "Scribbled note",
@@ -10037,7 +10139,8 @@
       ],
       "all_ids": [
         21697
-      ]
+      ],
+      "shop_buyable": true
     },
     "21726": {
       "name": "Granite dust",
@@ -10597,7 +10700,8 @@
       ],
       "all_ids": [
         22838
-      ]
+      ],
+      "shop_buyable": true
     },
     "22840": {
       "name": "Golden tench",
@@ -10615,7 +10719,8 @@
       ],
       "all_ids": [
         22842
-      ]
+      ],
+      "shop_buyable": true
     },
     "22844": {
       "name": "Pearl fly fishing rod",
@@ -10624,7 +10729,8 @@
       ],
       "all_ids": [
         22844
-      ]
+      ],
+      "shop_buyable": true
     },
     "22846": {
       "name": "Pearl fishing rod",
@@ -10633,7 +10739,8 @@
       ],
       "all_ids": [
         22846
-      ]
+      ],
+      "shop_buyable": true
     },
     "22875": {
       "name": "Hespori seed",
@@ -11671,7 +11778,8 @@
       "all_ids": [
         13317,
         24189
-      ]
+      ],
+      "shop_buyable": true
     },
     "24190": {
       "name": "Deadman's legs",
@@ -11681,7 +11789,8 @@
       "all_ids": [
         13318,
         24190
-      ]
+      ],
+      "shop_buyable": true
     },
     "24191": {
       "name": "Deadman's cape",
@@ -11691,7 +11800,8 @@
       "all_ids": [
         13319,
         24191
-      ]
+      ],
+      "shop_buyable": true
     },
     "24192": {
       "name": "Armadyl halo",
@@ -11700,7 +11810,8 @@
       ],
       "all_ids": [
         24192
-      ]
+      ],
+      "shop_buyable": true
     },
     "24195": {
       "name": "Bandos halo",
@@ -11709,7 +11820,8 @@
       ],
       "all_ids": [
         24195
-      ]
+      ],
+      "shop_buyable": true
     },
     "24198": {
       "name": "Seren halo",
@@ -11718,7 +11830,8 @@
       ],
       "all_ids": [
         24198
-      ]
+      ],
+      "shop_buyable": true
     },
     "24201": {
       "name": "Ancient halo",
@@ -11727,7 +11840,8 @@
       ],
       "all_ids": [
         24201
-      ]
+      ],
+      "shop_buyable": true
     },
     "24204": {
       "name": "Brassica halo",
@@ -11736,7 +11850,8 @@
       ],
       "all_ids": [
         24204
-      ]
+      ],
+      "shop_buyable": true
     },
     "24207": {
       "name": "Victor's cape (1)",
@@ -11745,7 +11860,8 @@
       ],
       "all_ids": [
         24207
-      ]
+      ],
+      "shop_buyable": true
     },
     "24209": {
       "name": "Victor's cape (10)",
@@ -11754,7 +11870,8 @@
       ],
       "all_ids": [
         24209
-      ]
+      ],
+      "shop_buyable": true
     },
     "24211": {
       "name": "Victor's cape (50)",
@@ -11763,7 +11880,8 @@
       ],
       "all_ids": [
         24211
-      ]
+      ],
+      "shop_buyable": true
     },
     "24213": {
       "name": "Victor's cape (100)",
@@ -11772,7 +11890,8 @@
       ],
       "all_ids": [
         24213
-      ]
+      ],
+      "shop_buyable": true
     },
     "24215": {
       "name": "Victor's cape (500)",
@@ -11781,7 +11900,8 @@
       ],
       "all_ids": [
         24215
-      ]
+      ],
+      "shop_buyable": true
     },
     "24217": {
       "name": "Guthixian icon",
@@ -11790,7 +11910,8 @@
       ],
       "all_ids": [
         24217
-      ]
+      ],
+      "shop_buyable": true
     },
     "24219": {
       "name": "Swift blade",
@@ -11799,7 +11920,8 @@
       ],
       "all_ids": [
         24219
-      ]
+      ],
+      "shop_buyable": true
     },
     "24229": {
       "name": "Ornate maul handle",
@@ -11808,7 +11930,8 @@
       ],
       "all_ids": [
         24229
-      ]
+      ],
+      "shop_buyable": true
     },
     "24268": {
       "name": "Basilisk jaw",
@@ -11944,7 +12067,8 @@
       ],
       "all_ids": [
         24520
-      ]
+      ],
+      "shop_buyable": true
     },
     "24670": {
       "name": "Twisted ancestral colour kit",
@@ -11971,7 +12095,8 @@
       ],
       "all_ids": [
         24719
-      ]
+      ],
+      "shop_buyable": true
     },
     "24721": {
       "name": "Hallowed grapple",
@@ -11980,7 +12105,8 @@
       ],
       "all_ids": [
         24721
-      ]
+      ],
+      "shop_buyable": true
     },
     "24723": {
       "name": "Hallowed focus",
@@ -11989,7 +12115,8 @@
       ],
       "all_ids": [
         24723
-      ]
+      ],
+      "shop_buyable": true
     },
     "24725": {
       "name": "Hallowed symbol",
@@ -11998,7 +12125,8 @@
       ],
       "all_ids": [
         24725
-      ]
+      ],
+      "shop_buyable": true
     },
     "24727": {
       "name": "Hallowed hammer",
@@ -12007,7 +12135,8 @@
       ],
       "all_ids": [
         24727
-      ]
+      ],
+      "shop_buyable": true
     },
     "24729": {
       "name": "Dark dye",
@@ -12016,7 +12145,8 @@
       ],
       "all_ids": [
         24729
-      ]
+      ],
+      "shop_buyable": true
     },
     "24731": {
       "name": "Hallowed ring",
@@ -12025,7 +12155,8 @@
       ],
       "all_ids": [
         24731
-      ]
+      ],
+      "shop_buyable": true
     },
     "24733": {
       "name": "Dark acorn",
@@ -12034,7 +12165,8 @@
       ],
       "all_ids": [
         24733
-      ]
+      ],
+      "shop_buyable": true
     },
     "24740": {
       "name": "Strange old lockpick (full)",
@@ -12205,7 +12337,8 @@
       ],
       "all_ids": [
         24872
-      ]
+      ],
+      "shop_buyable": true
     },
     "24874": {
       "name": "Carpenter's shirt",
@@ -12214,7 +12347,8 @@
       ],
       "all_ids": [
         24874
-      ]
+      ],
+      "shop_buyable": true
     },
     "24876": {
       "name": "Carpenter's trousers",
@@ -12223,7 +12357,8 @@
       ],
       "all_ids": [
         24876
-      ]
+      ],
+      "shop_buyable": true
     },
     "24878": {
       "name": "Carpenter's boots",
@@ -12232,7 +12367,8 @@
       ],
       "all_ids": [
         24878
-      ]
+      ],
+      "shop_buyable": true
     },
     "24880": {
       "name": "Amy's saw",
@@ -12241,7 +12377,8 @@
       ],
       "all_ids": [
         24880
-      ]
+      ],
+      "shop_buyable": true
     },
     "24884": {
       "name": "Supply crate",
@@ -12259,7 +12396,8 @@
       ],
       "all_ids": [
         24885
-      ]
+      ],
+      "shop_buyable": true
     },
     "25129": {
       "name": "Beekeeper's hat",
@@ -12367,7 +12505,8 @@
       ],
       "all_ids": [
         25340
-      ]
+      ],
+      "shop_buyable": true
     },
     "25346": {
       "name": "Soul cape",
@@ -12377,7 +12516,8 @@
       "all_ids": [
         25344,
         25346
-      ]
+      ],
+      "shop_buyable": true
     },
     "25348": {
       "name": "Lil' Creator",
@@ -12513,7 +12653,8 @@
       ],
       "all_ids": [
         25539
-      ]
+      ],
+      "shop_buyable": true
     },
     "25547": {
       "name": "Star fragment",
@@ -12522,7 +12663,8 @@
       ],
       "all_ids": [
         25547
-      ]
+      ],
+      "shop_buyable": true
     },
     "25559": {
       "name": "Big harpoonfish",
@@ -12563,7 +12705,8 @@
       ],
       "all_ids": [
         25580
-      ]
+      ],
+      "shop_buyable": true
     },
     "25582": {
       "name": "Fish barrel",
@@ -12572,7 +12715,8 @@
       ],
       "all_ids": [
         25582
-      ]
+      ],
+      "shop_buyable": true
     },
     "25588": {
       "name": "Spirit flakes",
@@ -12751,7 +12895,8 @@
       "all_ids": [
         12019,
         25627
-      ]
+      ],
+      "shop_buyable": true
     },
     "25628": {
       "name": "Gem bag",
@@ -12761,7 +12906,8 @@
       "all_ids": [
         12020,
         25628
-      ]
+      ],
+      "shop_buyable": true
     },
     "25629": {
       "name": "Plank sack",
@@ -12771,7 +12917,8 @@
       "all_ids": [
         24882,
         25629
-      ]
+      ],
+      "shop_buyable": true
     },
     "25630": {
       "name": "Flamtaer bag",
@@ -13185,7 +13332,8 @@
       ],
       "all_ids": [
         26813
-      ]
+      ],
+      "shop_buyable": true
     },
     "26815": {
       "name": "Ring of the elements",
@@ -13195,7 +13343,8 @@
       "all_ids": [
         26815,
         26818
-      ]
+      ],
+      "shop_buyable": true
     },
     "26820": {
       "name": "Guardian's eye",
@@ -13204,7 +13353,8 @@
       ],
       "all_ids": [
         26820
-      ]
+      ],
+      "shop_buyable": true
     },
     "26822": {
       "name": "Abyssal lantern",
@@ -13213,7 +13363,8 @@
       ],
       "all_ids": [
         26822
-      ]
+      ],
+      "shop_buyable": true
     },
     "26850": {
       "name": "Hat of the Eye",
@@ -13222,7 +13373,8 @@
       ],
       "all_ids": [
         26850
-      ]
+      ],
+      "shop_buyable": true
     },
     "26852": {
       "name": "Robe top of the Eye",
@@ -13231,7 +13383,8 @@
       ],
       "all_ids": [
         26852
-      ]
+      ],
+      "shop_buyable": true
     },
     "26854": {
       "name": "Robe bottoms of the Eye",
@@ -13240,7 +13393,8 @@
       ],
       "all_ids": [
         26854
-      ]
+      ],
+      "shop_buyable": true
     },
     "26856": {
       "name": "Boots of the Eye",
@@ -13249,7 +13403,8 @@
       ],
       "all_ids": [
         26856
-      ]
+      ],
+      "shop_buyable": true
     },
     "26901": {
       "name": "Abyssal protector",
@@ -13307,7 +13462,8 @@
       ],
       "all_ids": [
         27012
-      ]
+      ],
+      "shop_buyable": true
     },
     "27014": {
       "name": "Kovac's grog",
@@ -13316,7 +13472,8 @@
       ],
       "all_ids": [
         27014
-      ]
+      ],
+      "shop_buyable": true
     },
     "27017": {
       "name": "Smithing catalyst",
@@ -13325,7 +13482,8 @@
       ],
       "all_ids": [
         27017
-      ]
+      ],
+      "shop_buyable": true
     },
     "27019": {
       "name": "Ore pack",
@@ -13344,7 +13502,8 @@
       ],
       "all_ids": [
         27021
-      ]
+      ],
+      "shop_buyable": true
     },
     "27023": {
       "name": "Smiths tunic",
@@ -13353,7 +13512,8 @@
       ],
       "all_ids": [
         27023
-      ]
+      ],
+      "shop_buyable": true
     },
     "27025": {
       "name": "Smiths trousers",
@@ -13362,7 +13522,8 @@
       ],
       "all_ids": [
         27025
-      ]
+      ],
+      "shop_buyable": true
     },
     "27027": {
       "name": "Smiths boots",
@@ -13371,7 +13532,8 @@
       ],
       "all_ids": [
         27027
-      ]
+      ],
+      "shop_buyable": true
     },
     "27029": {
       "name": "Smiths gloves",
@@ -13380,7 +13542,8 @@
       ],
       "all_ids": [
         27029
-      ]
+      ],
+      "shop_buyable": true
     },
     "27226": {
       "name": "Masori mask",
@@ -13488,7 +13651,8 @@
       ],
       "all_ids": [
         27279
-      ]
+      ],
+      "shop_buyable": true
     },
     "27283": {
       "name": "Breach of the Scarab",
@@ -13725,7 +13889,8 @@
       ],
       "all_ids": [
         28138
-      ]
+      ],
+      "shop_buyable": true
     },
     "28140": {
       "name": "Log basket",
@@ -13734,7 +13899,8 @@
       ],
       "all_ids": [
         28140
-      ]
+      ],
+      "shop_buyable": true
     },
     "28146": {
       "name": "Log brace",
@@ -13743,7 +13909,8 @@
       ],
       "all_ids": [
         28146
-      ]
+      ],
+      "shop_buyable": true
     },
     "28166": {
       "name": "Clothes pouch blueprint",
@@ -13752,7 +13919,8 @@
       ],
       "all_ids": [
         28166
-      ]
+      ],
+      "shop_buyable": true
     },
     "28169": {
       "name": "Forestry top",
@@ -13762,6 +13930,7 @@
       "all_ids": [
         28169
       ],
+      "shop_buyable": true,
       "craftable_from": [
         [
           10939
@@ -13776,6 +13945,7 @@
       "all_ids": [
         28171
       ],
+      "shop_buyable": true,
       "craftable_from": [
         [
           10940
@@ -13790,6 +13960,7 @@
       "all_ids": [
         28173
       ],
+      "shop_buyable": true,
       "craftable_from": [
         [
           10941
@@ -13804,6 +13975,7 @@
       "all_ids": [
         28175
       ],
+      "shop_buyable": true,
       "craftable_from": [
         [
           10933
@@ -13817,7 +13989,8 @@
       ],
       "all_ids": [
         28177
-      ]
+      ],
+      "shop_buyable": true
     },
     "28246": {
       "name": "Wisp",
@@ -14043,7 +14216,8 @@
       ],
       "all_ids": [
         28613
-      ]
+      ],
+      "shop_buyable": true
     },
     "28616": {
       "name": "Pheasant cape",
@@ -14088,7 +14262,8 @@
       ],
       "all_ids": [
         28626
-      ]
+      ],
+      "shop_buyable": true
     },
     "28630": {
       "name": "Twitcher's gloves",
@@ -14097,7 +14272,8 @@
       ],
       "all_ids": [
         28630
-      ]
+      ],
+      "shop_buyable": true
     },
     "28655": {
       "name": "Petal garland",
@@ -14115,7 +14291,8 @@
       ],
       "all_ids": [
         28663
-      ]
+      ],
+      "shop_buyable": true
     },
     "28674": {
       "name": "Sturdy beehive parts",
@@ -14616,7 +14793,8 @@
       "all_ids": [
         29974,
         29976
-      ]
+      ],
+      "shop_buyable": true
     },
     "29978": {
       "name": "Alchemist labcoat",
@@ -14626,7 +14804,8 @@
       "all_ids": [
         29978,
         29980
-      ]
+      ],
+      "shop_buyable": true
     },
     "29982": {
       "name": "Alchemist pants",
@@ -14636,7 +14815,8 @@
       "all_ids": [
         29982,
         29984
-      ]
+      ],
+      "shop_buyable": true
     },
     "29986": {
       "name": "Alchemist gloves",
@@ -14645,7 +14825,8 @@
       ],
       "all_ids": [
         29986
-      ]
+      ],
+      "shop_buyable": true
     },
     "29992": {
       "name": "Alchemist's amulet",
@@ -14656,7 +14837,8 @@
         29988,
         29990,
         29992
-      ]
+      ],
+      "shop_buyable": true
     },
     "29996": {
       "name": "Reagent pouch",
@@ -14665,7 +14847,8 @@
       ],
       "all_ids": [
         29996
-      ]
+      ],
+      "shop_buyable": true
     },
     "30002": {
       "name": "Chugging barrel (disassembled)",
@@ -14674,7 +14857,8 @@
       ],
       "all_ids": [
         30002
-      ]
+      ],
+      "shop_buyable": true
     },
     "30040": {
       "name": "Colossal wyrm teleport scroll",
@@ -14683,7 +14867,8 @@
       ],
       "all_ids": [
         30040
-      ]
+      ],
+      "shop_buyable": true
     },
     "30042": {
       "name": "Calcified acorn",
@@ -14692,7 +14877,8 @@
       ],
       "all_ids": [
         30042
-      ]
+      ],
+      "shop_buyable": true
     },
     "30045": {
       "name": "Graceful hood",
@@ -14722,7 +14908,8 @@
         27446,
         30045,
         30047
-      ]
+      ],
+      "shop_buyable": true
     },
     "30048": {
       "name": "Graceful cape",
@@ -14752,7 +14939,8 @@
         27449,
         30048,
         30050
-      ]
+      ],
+      "shop_buyable": true
     },
     "30051": {
       "name": "Graceful top",
@@ -14782,7 +14970,8 @@
         27452,
         30051,
         30053
-      ]
+      ],
+      "shop_buyable": true
     },
     "30054": {
       "name": "Graceful legs",
@@ -14812,7 +15001,8 @@
         27455,
         30054,
         30056
-      ]
+      ],
+      "shop_buyable": true
     },
     "30057": {
       "name": "Graceful gloves",
@@ -14842,7 +15032,8 @@
         27458,
         30057,
         30059
-      ]
+      ],
+      "shop_buyable": true
     },
     "30060": {
       "name": "Graceful boots",
@@ -14872,7 +15063,8 @@
         27461,
         30060,
         30062
-      ]
+      ],
+      "shop_buyable": true
     },
     "30066": {
       "name": "Tome of Earth (empty)",
@@ -15342,7 +15534,8 @@
       ],
       "all_ids": [
         31043
-      ]
+      ],
+      "shop_buyable": true
     },
     "31052": {
       "name": "Bow string spool",
@@ -15351,7 +15544,8 @@
       ],
       "all_ids": [
         31052
-      ]
+      ],
+      "shop_buyable": true
     },
     "31032": {
       "name": "Ent branch",
@@ -15360,7 +15554,8 @@
       ],
       "all_ids": [
         31032
-      ]
+      ],
+      "shop_buyable": true
     },
     "31034": {
       "name": "Greenman mask",
@@ -15369,7 +15564,8 @@
       ],
       "all_ids": [
         31034
-      ]
+      ],
+      "shop_buyable": true
     },
     "30957": {
       "name": "Earthbound tecpatl",
@@ -16188,7 +16384,8 @@
       ],
       "all_ids": [
         33074
-      ]
+      ],
+      "shop_buyable": true
     },
     "33091": {
       "name": "Bottomless milk bucket (empty)",
@@ -16480,7 +16677,9 @@
         [
           6573
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "onyx bracelet": {
       "name": "onyx bracelet",
@@ -16546,7 +16745,9 @@
         [
           3470
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "dragonfire shield": {
       "name": "dragonfire shield",
@@ -16613,7 +16814,9 @@
         [
           3470
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "splitbark body": {
       "name": "splitbark body",
@@ -16624,7 +16827,9 @@
         [
           3470
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "splitbark gauntlets": {
       "name": "splitbark gauntlets",
@@ -16635,7 +16840,9 @@
         [
           3470
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "ring of stone": {
       "name": "ring of stone",
@@ -16692,7 +16899,9 @@
         [
           6573
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "onyx bolts": {
       "name": "onyx bolts",
@@ -16703,7 +16912,9 @@
         [
           6573
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "berserker ring (i)": {
       "name": "berserker ring (i)",
@@ -17510,7 +17721,9 @@
         [
           12934
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "ring of the gods (i)": {
       "name": "ring of the gods (i)",
@@ -17640,7 +17853,9 @@
         [
           13392
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "ensouled dragon head": {
       "name": "ensouled dragon head",
@@ -17652,7 +17867,9 @@
         [
           7980
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "ring of suffering": {
       "name": "ring of suffering",
@@ -18270,7 +18487,8 @@
         [
           6573
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "onyx dragon bolts": {
       "name": "onyx dragon bolts",
@@ -18281,7 +18499,8 @@
         [
           6573
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "turquoise slayer helmet": {
       "name": "turquoise slayer helmet",
@@ -18673,7 +18892,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25476
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25476
         ]
       ]
     },
@@ -18684,7 +18909,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25476
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25476
         ]
       ]
     },
@@ -18695,7 +18926,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25476
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25476
         ]
       ]
     },
@@ -18738,7 +18975,8 @@
         [
           4207
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "crystal acorn": {
       "name": "crystal acorn",
@@ -18755,7 +18993,9 @@
         [
           4207
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "crystal harpoon": {
       "name": "crystal harpoon",
@@ -18785,7 +19025,8 @@
         [
           4207
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "crystal seedling (w)": {
       "name": "crystal seedling (w)",
@@ -18802,7 +19043,8 @@
         [
           4207
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "crystal axe": {
       "name": "crystal axe",
@@ -19074,7 +19316,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25474
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25474
         ]
       ]
     },
@@ -19085,7 +19333,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25474
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25474
         ]
       ]
     },
@@ -19096,7 +19350,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25474
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25474
         ]
       ]
     },
@@ -19107,7 +19367,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25474
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25474
         ]
       ]
     },
@@ -19118,7 +19384,8 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25474
         ]
       ]
     },
@@ -19129,7 +19396,13 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25476
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          25476
         ]
       ]
     },
@@ -19140,7 +19413,8 @@
       ],
       "clog_dependencies": [
         [
-          3470
+          3470,
+          25476
         ]
       ]
     },
@@ -19449,7 +19723,9 @@
         [
           26231
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "zaryte crossbow": {
       "name": "zaryte crossbow",
@@ -19809,6 +20085,11 @@
       "clog_dependencies": [
         [
           26231,
+          27616
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
           27616
         ]
       ]
@@ -20607,6 +20888,11 @@
           12934,
           29784
         ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          29784
+        ]
       ]
     },
     "armadyl godsword (deadman)": {
@@ -20973,7 +21259,9 @@
         [
           31996
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "rosewood repair kit": {
       "name": "rosewood repair kit",
@@ -20984,7 +21272,9 @@
         [
           31406
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "dragon keel parts": {
       "name": "dragon keel parts",
@@ -20995,7 +21285,9 @@
         [
           31996
         ]
-      ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
     },
     "atlatl dart tips": {
       "name": "atlatl dart tips",
@@ -21463,6 +21755,30 @@
           34404
         ]
       ]
+    },
+    "runescroll of bloodbark": {
+      "name": "runescroll of bloodbark",
+      "item_ids": [
+        25481
+      ],
+      "clog_dependencies": [
+        [
+          25476
+        ]
+      ],
+      "drop_obtainable": true
+    },
+    "runescroll of swampbark": {
+      "name": "runescroll of swampbark",
+      "item_ids": [
+        25478
+      ],
+      "clog_dependencies": [
+        [
+          25474
+        ]
+      ],
+      "drop_obtainable": true
     },
     "ahrim's hood 0": {
       "name": "ahrim's hood 0",
@@ -22916,7 +23232,8 @@
         [
           26945
         ]
-      ]
+      ],
+      "drop_obtainable": true
     },
     "tumeken's shadow": {
       "name": "tumeken's shadow",
