@@ -58,6 +58,7 @@ EXCLUDED_PAGE_NAME_SUFFIXES = (
     "(interface item)",
     "(animation item)",
     "(discontinued)",
+    "(Pete Kayer's Challenges)",
 )
 
 # Manual recipes file
