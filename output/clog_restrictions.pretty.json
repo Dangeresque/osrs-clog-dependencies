@@ -1,18 +1,18 @@
 {
-  "version": "1.6.0",
-  "generated": "2026-09-07 22:14:33",
+  "version": "1.7.0",
+  "generated": "2026-11-30 11:47:47",
   "stats": {
-    "total_clog_items": 1717,
-    "total_derived_items": 630,
-    "items_with_clog_free_recipes": 3294,
-    "derived_items_with_multiple_ids": 50,
-    "derived_items_without_ids": 48,
-    "redundant_untradeable_items_pruned": 274,
+    "total_clog_items": 1738,
+    "total_derived_items": 733,
+    "items_with_clog_free_recipes": 3403,
+    "derived_items_with_multiple_ids": 72,
+    "derived_items_without_ids": 88,
+    "redundant_untradeable_items_pruned": 380,
     "clog_items_with_multiple_ids": 93,
-    "clog_items_craftable_from_other_clogs": 33,
+    "clog_items_craftable_from_other_clogs": 31,
     "clog_items_shop_buyable": 194,
-    "derived_items_unrestricted_if_drops_free": 20,
-    "derived_items_reduced_if_drops_free": 10
+    "derived_items_unrestricted_if_drops_free": 28,
+    "derived_items_reduced_if_drops_free": 18
   },
   "collectionLogItems": {
     "1249": {
@@ -52,7 +52,7 @@
       ]
     },
     "2581": {
-      "name": "Robin hood hat",
+      "name": "Robin Hood hat",
       "tabs": [
         "Hard Treasure Trails"
       ],
@@ -5079,7 +5079,7 @@
       ]
     },
     "11995": {
-      "name": "Pet Chaos Elemental",
+      "name": "Pet chaos elemental",
       "tabs": [
         "Chaos Elemental",
         "Chaos Fanatic",
@@ -6938,12 +6938,6 @@
       ],
       "all_ids": [
         12646
-      ],
-      "craftable_from": [
-        [
-          7416,
-          7418
-        ]
       ]
     },
     "12647": {
@@ -9208,23 +9202,6 @@
       "all_ids": [
         20275,
         20278
-      ],
-      "craftable_from": [
-        [
-          7329
-        ],
-        [
-          7330
-        ],
-        [
-          7331
-        ],
-        [
-          10326
-        ],
-        [
-          10327
-        ]
       ]
     },
     "20433": {
@@ -9551,7 +9528,7 @@
       ]
     },
     "21009": {
-      "name": "Dragon sword",
+      "name": "Dragon shortsword",
       "tabs": [
         "Slayer"
       ],
@@ -14420,7 +14397,7 @@
       ]
     },
     "28988": {
-      "name": "Blue moon spear",
+      "name": "Blue Moon spear",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14462,7 +14439,7 @@
       ]
     },
     "29004": {
-      "name": "Eclipse moon chestplate",
+      "name": "Eclipse Moon chestplate",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14472,7 +14449,7 @@
       ]
     },
     "29007": {
-      "name": "Eclipse moon tassets",
+      "name": "Eclipse Moon tassets",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14482,7 +14459,7 @@
       ]
     },
     "29010": {
-      "name": "Eclipse moon helm",
+      "name": "Eclipse Moon helm",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14492,7 +14469,7 @@
       ]
     },
     "29013": {
-      "name": "Blue moon chestplate",
+      "name": "Blue Moon chestplate",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14502,7 +14479,7 @@
       ]
     },
     "29016": {
-      "name": "Blue moon tassets",
+      "name": "Blue Moon tassets",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14512,7 +14489,7 @@
       ]
     },
     "29019": {
-      "name": "Blue moon helm",
+      "name": "Blue Moon helm",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14522,7 +14499,7 @@
       ]
     },
     "29022": {
-      "name": "Blood moon chestplate",
+      "name": "Blood Moon chestplate",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14532,7 +14509,7 @@
       ]
     },
     "29025": {
-      "name": "Blood moon tassets",
+      "name": "Blood Moon tassets",
       "tabs": [
         "Moons of Peril"
       ],
@@ -14542,7 +14519,7 @@
       ]
     },
     "29028": {
-      "name": "Blood moon helm",
+      "name": "Blood Moon helm",
       "tabs": [
         "Moons of Peril"
       ],
@@ -16565,7 +16542,7 @@
       ]
     },
     "34401": {
-      "name": "Necklace of fangs",
+      "name": "Necklace of Fangs",
       "tabs": [
         "Slayer"
       ],
@@ -16607,6 +16584,196 @@
       ],
       "all_ids": [
         34422
+      ]
+    },
+    "34646": {
+      "name": "Orion",
+      "tabs": [
+        "The Fractured Archive",
+        "All Pets"
+      ],
+      "all_ids": [
+        34646
+      ]
+    },
+    "34659": {
+      "name": "Living record (tier 1)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34659
+      ]
+    },
+    "34661": {
+      "name": "Living record (tier 2)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34661
+      ]
+    },
+    "34663": {
+      "name": "Living record (tier 3)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34663
+      ]
+    },
+    "34665": {
+      "name": "Living record (tier 4)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34665
+      ]
+    },
+    "34667": {
+      "name": "Living record (tier 5)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34667
+      ]
+    },
+    "34669": {
+      "name": "Ascension shards",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34669
+      ]
+    },
+    "34671": {
+      "name": "Fragment of living earth",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34671
+      ]
+    },
+    "34673": {
+      "name": "Fragment of deep water",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34673
+      ]
+    },
+    "34675": {
+      "name": "Fragment of whispering wind",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34675
+      ]
+    },
+    "34677": {
+      "name": "Fragment of burning fire",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34677
+      ]
+    },
+    "34679": {
+      "name": "Horn of Bran",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34679
+      ]
+    },
+    "34681": {
+      "name": "Ascension crossbows",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34681
+      ]
+    },
+    "34717": {
+      "name": "Obligator (uncharged)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34717
+      ]
+    },
+    "34719": {
+      "name": "Rondache",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34719
+      ]
+    },
+    "34722": {
+      "name": "Archivist's folio (inert)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34722
+      ]
+    },
+    "34727": {
+      "name": "Zorya's tome (uncharged)",
+      "tabs": [
+        "The Fractured Archive"
+      ],
+      "all_ids": [
+        34727
+      ]
+    },
+    "35033": {
+      "name": "Sunken treasure",
+      "tabs": [
+        "Prison of R\u00e6un"
+      ],
+      "all_ids": [
+        35033
+      ]
+    },
+    "35027": {
+      "name": "Fremennik graceful ornament kit",
+      "tabs": [
+        "Prison of R\u00e6un"
+      ],
+      "all_ids": [
+        35027
+      ]
+    },
+    "35029": {
+      "name": "Fremennik sail fabric",
+      "tabs": [
+        "Prison of R\u00e6un"
+      ],
+      "all_ids": [
+        35029
+      ]
+    },
+    "35031": {
+      "name": "Ghostly sail fabric",
+      "tabs": [
+        "Sailing Miscellaneous"
+      ],
+      "all_ids": [
+        35031
       ]
     }
   },
@@ -18885,6 +19052,17 @@
         ]
       ]
     },
+    "blade of saeldor (inactive)": {
+      "name": "blade of saeldor (inactive)",
+      "item_ids": [
+        23997
+      ],
+      "clog_dependencies": [
+        [
+          25859
+        ]
+      ]
+    },
     "bloodbark legs": {
       "name": "bloodbark legs",
       "item_ids": [
@@ -18967,13 +19145,13 @@
       ],
       "clog_dependencies": [
         [
-          23956
+          4207
         ],
         [
           23953
         ],
         [
-          4207
+          23956
         ]
       ],
       "clog_dependencies_drop_free": []
@@ -18985,13 +19163,13 @@
       ],
       "clog_dependencies": [
         [
-          23956
+          4207
         ],
         [
           23953
         ],
         [
-          4207
+          23956
         ]
       ],
       "clog_dependencies_drop_free": [],
@@ -19010,6 +19188,63 @@
         ]
       ]
     },
+    "crystal helm": {
+      "name": "crystal helm",
+      "item_ids": [
+        23971,
+        27705,
+        27717,
+        27729,
+        27741,
+        27753,
+        27765,
+        27777,
+        33031
+      ],
+      "clog_dependencies": [
+        [
+          23956
+        ]
+      ]
+    },
+    "crystal legs": {
+      "name": "crystal legs",
+      "item_ids": [
+        23979,
+        27701,
+        27713,
+        27725,
+        27737,
+        27749,
+        27761,
+        27773,
+        33027
+      ],
+      "clog_dependencies": [
+        [
+          23956
+        ]
+      ]
+    },
+    "crystal body": {
+      "name": "crystal body",
+      "item_ids": [
+        23975,
+        27697,
+        27709,
+        27721,
+        27733,
+        27745,
+        27757,
+        27769,
+        33023
+      ],
+      "clog_dependencies": [
+        [
+          23956
+        ]
+      ]
+    },
     "crystal seedling": {
       "name": "crystal seedling",
       "item_ids": [
@@ -19017,13 +19252,13 @@
       ],
       "clog_dependencies": [
         [
-          23956
+          4207
         ],
         [
           23953
         ],
         [
-          4207
+          23956
         ]
       ],
       "clog_dependencies_drop_free": []
@@ -19035,13 +19270,13 @@
       ],
       "clog_dependencies": [
         [
-          23956
+          4207
         ],
         [
           23953
         ],
         [
-          4207
+          23956
         ]
       ],
       "clog_dependencies_drop_free": []
@@ -19168,6 +19403,46 @@
         ]
       ]
     },
+    "blade of saeldor (c)": {
+      "name": "blade of saeldor (c)",
+      "item_ids": [
+        24551,
+        25870,
+        25872,
+        25874,
+        25876,
+        25878,
+        25880,
+        25882
+      ],
+      "clog_dependencies": [
+        [
+          25859
+        ]
+      ]
+    },
+    "divine bastion potion(1)": {
+      "name": "divine bastion potion(1)",
+      "item_ids": [
+        24644
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "divine bastion potion(2)": {
+      "name": "divine bastion potion(2)",
+      "item_ids": [
+        24641
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
     "divine bastion potion(3)": {
       "name": "divine bastion potion(3)",
       "item_ids": [
@@ -19179,10 +19454,54 @@
         ]
       ]
     },
+    "divine bastion potion(4)": {
+      "name": "divine bastion potion(4)",
+      "item_ids": [
+        24635
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "divine battlemage potion(1)": {
+      "name": "divine battlemage potion(1)",
+      "item_ids": [
+        24632
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "divine battlemage potion(2)": {
+      "name": "divine battlemage potion(2)",
+      "item_ids": [
+        24629
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
     "divine battlemage potion(3)": {
       "name": "divine battlemage potion(3)",
       "item_ids": [
         24626
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "divine battlemage potion(4)": {
+      "name": "divine battlemage potion(4)",
+      "item_ids": [
+        24623
       ],
       "clog_dependencies": [
         [
@@ -19275,13 +19594,13 @@
           9007
         ],
         [
-          9011
-        ],
-        [
           9008
         ],
         [
           9010
+        ],
+        [
+          9011
         ]
       ]
     },
@@ -19544,6 +19863,25 @@
         ]
       ]
     },
+    "bow of faerdhinen (c)": {
+      "name": "bow of faerdhinen (c)",
+      "item_ids": [
+        25867,
+        25884,
+        25886,
+        25888,
+        25890,
+        25892,
+        25894,
+        25896,
+        33021
+      ],
+      "clog_dependencies": [
+        [
+          25859
+        ]
+      ]
+    },
     "tztok slayer helmet": {
       "name": "tztok slayer helmet",
       "item_ids": [
@@ -19689,11 +20027,11 @@
       ],
       "clog_dependencies": [
         [
-          11834,
+          11832,
           26378
         ],
         [
-          11832,
+          11834,
           26378
         ]
       ]
@@ -19739,6 +20077,18 @@
           26372
         ]
       ]
+    },
+    "ancient mix(2)": {
+      "name": "ancient mix(2)",
+      "item_ids": [
+        26350
+      ],
+      "clog_dependencies": [
+        [
+          26231
+        ]
+      ],
+      "clog_dependencies_drop_free": []
     },
     "nihil dust": {
       "name": "nihil dust",
@@ -19864,13 +20214,13 @@
       ],
       "clog_dependencies": [
         [
+          11826
+        ],
+        [
           11828
         ],
         [
           11830
-        ],
-        [
-          11826
         ]
       ]
     },
@@ -19881,15 +20231,15 @@
       ],
       "clog_dependencies": [
         [
+          11826,
+          27226
+        ],
+        [
           11828,
           27226
         ],
         [
           11830,
-          27226
-        ],
-        [
-          11826,
           27226
         ]
       ]
@@ -19901,15 +20251,15 @@
       ],
       "clog_dependencies": [
         [
+          11826,
+          27229
+        ],
+        [
           11828,
           27229
         ],
         [
           11830,
-          27229
-        ],
-        [
-          11826,
           27229
         ]
       ]
@@ -19925,11 +20275,11 @@
           27232
         ],
         [
-          11830,
+          11828,
           27232
         ],
         [
-          11828,
+          11830,
           27232
         ]
       ]
@@ -20062,6 +20412,12 @@
       ],
       "clog_dependencies": [
         [
+          26231,
+          27616
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
           27616
         ]
       ]
@@ -20072,6 +20428,12 @@
         27635
       ],
       "clog_dependencies": [
+        [
+          26231,
+          27616
+        ]
+      ],
+      "clog_dependencies_drop_free": [
         [
           27616
         ]
@@ -20100,6 +20462,12 @@
         27629
       ],
       "clog_dependencies": [
+        [
+          26231,
+          27616
+        ]
+      ],
+      "clog_dependencies_drop_free": [
         [
           27616
         ]
@@ -20336,8 +20704,8 @@
         ]
       ]
     },
-    "dragon sword (cr)": {
-      "name": "dragon sword (cr)",
+    "dragon shortsword (cr)": {
+      "name": "dragon shortsword (cr)",
       "item_ids": [
         28029
       ],
@@ -20529,11 +20897,11 @@
       ],
       "clog_dependencies": [
         [
-          11834,
+          11832,
           26378
         ],
         [
-          11832,
+          11834,
           26378
         ]
       ]
@@ -20852,6 +21220,12 @@
       ],
       "clog_dependencies": [
         [
+          12934,
+          29784
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
           29784
         ]
       ]
@@ -20863,6 +21237,12 @@
       ],
       "clog_dependencies": [
         [
+          12934,
+          29784
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
           29784
         ]
       ]
@@ -20873,6 +21253,12 @@
         29827
       ],
       "clog_dependencies": [
+        [
+          12934,
+          29784
+        ]
+      ],
+      "clog_dependencies_drop_free": [
         [
           29784
         ]
@@ -21628,6 +22014,57 @@
         ]
       ]
     },
+    "trident of the swamp (o)": {
+      "name": "trident of the swamp (o)",
+      "item_ids": [
+        33314
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12932
+        ]
+      ]
+    },
+    "trident of the swamp (e) (o)": {
+      "name": "trident of the swamp (e) (o)",
+      "item_ids": [
+        33318
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004,
+          12932
+        ]
+      ]
+    },
+    "trident of the seas (o)": {
+      "name": "trident of the seas (o)",
+      "item_ids": [
+        33322
+      ],
+      "clog_dependencies": [
+        [
+          11905
+        ],
+        [
+          11908
+        ]
+      ]
+    },
+    "trident of the seas (e) (o)": {
+      "name": "trident of the seas (e) (o)",
+      "item_ids": [
+        33326
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004
+        ]
+      ]
+    },
     "oathplate slayer helmet": {
       "name": "oathplate slayer helmet",
       "item_ids": [
@@ -21753,6 +22190,73 @@
       "clog_dependencies": [
         [
           34404
+        ]
+      ]
+    },
+    "ascension bolts": {
+      "name": "ascension bolts",
+      "item_ids": [
+        34684
+      ],
+      "clog_dependencies": [
+        [
+          34669
+        ]
+      ]
+    },
+    "diamond ascension bolts": {
+      "name": "diamond ascension bolts",
+      "item_ids": [
+        34690
+      ],
+      "clog_dependencies": [
+        [
+          34669
+        ]
+      ]
+    },
+    "onyx ascension bolts": {
+      "name": "onyx ascension bolts",
+      "item_ids": [
+        34702
+      ],
+      "clog_dependencies": [
+        [
+          6573,
+          34669
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          34669
+        ]
+      ]
+    },
+    "diamond ascension bolts (e)": {
+      "name": "diamond ascension bolts (e)",
+      "item_ids": [
+        34696
+      ],
+      "clog_dependencies": [
+        [
+          34669
+        ]
+      ]
+    },
+    "onyx ascension bolts (e)": {
+      "name": "onyx ascension bolts (e)",
+      "item_ids": [
+        34708
+      ],
+      "clog_dependencies": [
+        [
+          6573,
+          34669
+        ]
+      ],
+      "clog_dependencies_drop_free": [
+        [
+          34669
         ]
       ]
     },
@@ -23400,6 +23904,28 @@
         ]
       ]
     },
+    "obligator": {
+      "name": "obligator",
+      "item_ids": [
+        34715
+      ],
+      "clog_dependencies": [
+        [
+          34717
+        ]
+      ]
+    },
+    "zorya's tome": {
+      "name": "zorya's tome",
+      "item_ids": [
+        34725
+      ],
+      "clog_dependencies": [
+        [
+          34727
+        ]
+      ]
+    },
     "crystal bow (inactive)": {
       "name": "crystal bow (inactive)",
       "item_ids": [
@@ -23512,6 +24038,63 @@
         [
           21028,
           23953
+        ]
+      ]
+    },
+    "crystal helm (inactive)": {
+      "name": "crystal helm (inactive)",
+      "item_ids": [
+        23973,
+        27707,
+        27719,
+        27731,
+        27743,
+        27755,
+        27767,
+        27779,
+        33033
+      ],
+      "clog_dependencies": [
+        [
+          23956
+        ]
+      ]
+    },
+    "crystal legs (inactive)": {
+      "name": "crystal legs (inactive)",
+      "item_ids": [
+        23981,
+        27703,
+        27715,
+        27727,
+        27739,
+        27751,
+        27763,
+        27775,
+        33029
+      ],
+      "clog_dependencies": [
+        [
+          23956
+        ]
+      ]
+    },
+    "crystal body (inactive)": {
+      "name": "crystal body (inactive)",
+      "item_ids": [
+        23977,
+        27699,
+        27711,
+        27723,
+        27735,
+        27747,
+        27759,
+        27771,
+        33025
+      ],
+      "clog_dependencies": [
+        [
+          23956
         ]
       ]
     },
@@ -23945,6 +24528,911 @@
       "clog_dependencies": [
         [
           31572
+        ]
+      ]
+    },
+    "amulet of glory (t)": {
+      "name": "amulet of glory (t)",
+      "item_ids": [
+        10362
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of glory (t1)": {
+      "name": "amulet of glory (t1)",
+      "item_ids": [
+        10360
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of glory (t2)": {
+      "name": "amulet of glory (t2)",
+      "item_ids": [
+        10358
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of glory (t3)": {
+      "name": "amulet of glory (t3)",
+      "item_ids": [
+        10356
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of glory (t5)": {
+      "name": "amulet of glory (t5)",
+      "item_ids": [
+        11966
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of glory (t6)": {
+      "name": "amulet of glory (t6)",
+      "item_ids": [
+        11964
+      ],
+      "clog_dependencies": [
+        [
+          10354
+        ]
+      ]
+    },
+    "amulet of the damned": {
+      "name": "amulet of the damned",
+      "item_ids": [
+        12853
+      ],
+      "clog_dependencies": [
+        [
+          12851
+        ]
+      ]
+    },
+    "ancient brew(1)": {
+      "name": "ancient brew(1)",
+      "item_ids": [
+        26346
+      ],
+      "clog_dependencies": [
+        [
+          26231
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "ancient brew(2)": {
+      "name": "ancient brew(2)",
+      "item_ids": [
+        26344
+      ],
+      "clog_dependencies": [
+        [
+          26231
+        ]
+      ],
+      "clog_dependencies_drop_free": [],
+      "drop_obtainable": true
+    },
+    "ancient brew(4)": {
+      "name": "ancient brew(4)",
+      "item_ids": [
+        26340
+      ],
+      "clog_dependencies": [
+        [
+          26231
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "anti-venom+(1)": {
+      "name": "anti-venom+(1)",
+      "item_ids": [
+        12919
+      ],
+      "clog_dependencies": [
+        [
+          12934
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "anti-venom+(2)": {
+      "name": "anti-venom+(2)",
+      "item_ids": [
+        12917
+      ],
+      "clog_dependencies": [
+        [
+          12934
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "anti-venom+(3)": {
+      "name": "anti-venom+(3)",
+      "item_ids": [
+        12915
+      ],
+      "clog_dependencies": [
+        [
+          12934
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "barrel of demonic tallow": {
+      "name": "barrel of demonic tallow",
+      "item_ids": [
+        30798
+      ],
+      "clog_dependencies": [
+        [
+          30795
+        ]
+      ]
+    },
+    "bastion potion(1)": {
+      "name": "bastion potion(1)",
+      "item_ids": [
+        22470
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "bastion potion(2)": {
+      "name": "bastion potion(2)",
+      "item_ids": [
+        22467
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "bastion potion(4)": {
+      "name": "bastion potion(4)",
+      "item_ids": [
+        22461
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "battlemage potion(1)": {
+      "name": "battlemage potion(1)",
+      "item_ids": [
+        22458
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "battlemage potion(2)": {
+      "name": "battlemage potion(2)",
+      "item_ids": [
+        22455
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "battlemage potion(4)": {
+      "name": "battlemage potion(4)",
+      "item_ids": [
+        22449
+      ],
+      "clog_dependencies": [
+        [
+          22446
+        ]
+      ]
+    },
+    "black mask (1)": {
+      "name": "black mask (1)",
+      "item_ids": [
+        8919
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (1) (i)": {
+      "name": "black mask (1) (i)",
+      "item_ids": [
+        11783,
+        25275,
+        26780
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (10) (i)": {
+      "name": "black mask (10) (i)",
+      "item_ids": [
+        11774,
+        25266,
+        26771
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (2)": {
+      "name": "black mask (2)",
+      "item_ids": [
+        8917
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (2) (i)": {
+      "name": "black mask (2) (i)",
+      "item_ids": [
+        11782,
+        25274,
+        26779
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (3)": {
+      "name": "black mask (3)",
+      "item_ids": [
+        8915
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (3) (i)": {
+      "name": "black mask (3) (i)",
+      "item_ids": [
+        11781,
+        25273,
+        26778
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (4)": {
+      "name": "black mask (4)",
+      "item_ids": [
+        8913
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (4) (i)": {
+      "name": "black mask (4) (i)",
+      "item_ids": [
+        11780,
+        25272,
+        26777
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (5)": {
+      "name": "black mask (5)",
+      "item_ids": [
+        8911
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (5) (i)": {
+      "name": "black mask (5) (i)",
+      "item_ids": [
+        11779,
+        25271,
+        26776
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (6)": {
+      "name": "black mask (6)",
+      "item_ids": [
+        8909
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (6) (i)": {
+      "name": "black mask (6) (i)",
+      "item_ids": [
+        11778,
+        25270,
+        26775
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (7)": {
+      "name": "black mask (7)",
+      "item_ids": [
+        8907
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (7) (i)": {
+      "name": "black mask (7) (i)",
+      "item_ids": [
+        11777,
+        25269,
+        26774
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (8)": {
+      "name": "black mask (8)",
+      "item_ids": [
+        8905
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (8) (i)": {
+      "name": "black mask (8) (i)",
+      "item_ids": [
+        11776,
+        25268,
+        26773
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (9)": {
+      "name": "black mask (9)",
+      "item_ids": [
+        8903
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "black mask (9) (i)": {
+      "name": "black mask (9) (i)",
+      "item_ids": [
+        11775,
+        25267,
+        26772
+      ],
+      "clog_dependencies": [
+        [
+          8901
+        ]
+      ]
+    },
+    "blessed dizana's quiver (l) (broken)": {
+      "name": "blessed dizana's quiver (l) (broken)",
+      "item_ids": [
+        33528
+      ],
+      "clog_dependencies": [
+        [
+          28924,
+          28947
+        ]
+      ]
+    },
+    "blessed dizana's quiver (l) (mangled)": {
+      "name": "blessed dizana's quiver (l) (mangled)",
+      "item_ids": [
+        33530
+      ],
+      "clog_dependencies": [
+        [
+          28924,
+          28947
+        ]
+      ]
+    },
+    "boat bottle (full)": {
+      "name": "boat bottle (full)",
+      "item_ids": [
+        31992
+      ],
+      "clog_dependencies": [
+        [
+          31989
+        ]
+      ]
+    },
+    "celestial signet (uncharged)": {
+      "name": "celestial signet (uncharged)",
+      "item_ids": [
+        25543
+      ],
+      "clog_dependencies": [
+        [
+          23943,
+          25539
+        ]
+      ]
+    },
+    "dizana's max cape (l) (broken)": {
+      "name": "dizana's max cape (l) (broken)",
+      "item_ids": [
+        33532
+      ],
+      "clog_dependencies": [
+        [
+          28924,
+          28947
+        ]
+      ]
+    },
+    "dizana's max cape (l) (mangled)": {
+      "name": "dizana's max cape (l) (mangled)",
+      "item_ids": [
+        33533
+      ],
+      "clog_dependencies": [
+        [
+          28924,
+          28947
+        ]
+      ]
+    },
+    "dragon defender (l)(t)": {
+      "name": "dragon defender (l)(t)",
+      "item_ids": [
+        27008
+      ],
+      "clog_dependencies": [
+        [
+          12954,
+          20143
+        ]
+      ]
+    },
+    "echo venator bow (uncharged)": {
+      "name": "echo venator bow (uncharged)",
+      "item_ids": [
+        30436
+      ],
+      "clog_dependencies": [
+        [
+          27614
+        ]
+      ]
+    },
+    "facility bottle (full)": {
+      "name": "facility bottle (full)",
+      "item_ids": [
+        33077
+      ],
+      "clog_dependencies": [
+        [
+          33074
+        ]
+      ]
+    },
+    "giant egg sac": {
+      "name": "giant egg sac",
+      "item_ids": [
+        23520
+      ],
+      "clog_dependencies": [
+        [
+          23517
+        ]
+      ]
+    },
+    "holy sanguinesti staff (uncharged)": {
+      "name": "holy sanguinesti staff (uncharged)",
+      "item_ids": [
+        25733
+      ],
+      "clog_dependencies": [
+        [
+          22481,
+          25742
+        ]
+      ]
+    },
+    "holy scythe of vitur (uncharged)": {
+      "name": "holy scythe of vitur (uncharged)",
+      "item_ids": [
+        25738
+      ],
+      "clog_dependencies": [
+        [
+          22486,
+          25742
+        ]
+      ]
+    },
+    "infernal axe (uncharged)": {
+      "name": "infernal axe (uncharged)",
+      "item_ids": [
+        13242,
+        25371,
+        30348
+      ],
+      "clog_dependencies": [
+        [
+          6739,
+          13233
+        ]
+      ]
+    },
+    "infernal harpoon (uncharged)": {
+      "name": "infernal harpoon (uncharged)",
+      "item_ids": [
+        21033,
+        25367,
+        30343
+      ],
+      "clog_dependencies": [
+        [
+          13233,
+          21028
+        ]
+      ]
+    },
+    "infernal pickaxe (uncharged)": {
+      "name": "infernal pickaxe (uncharged)",
+      "item_ids": [
+        13244,
+        25369,
+        30346
+      ],
+      "clog_dependencies": [
+        [
+          11920,
+          13233
+        ]
+      ]
+    },
+    "open black coffin": {
+      "name": "open black coffin",
+      "item_ids": [
+        25471
+      ],
+      "clog_dependencies": [
+        [
+          25448
+        ]
+      ]
+    },
+    "open bronze coffin": {
+      "name": "open bronze coffin",
+      "item_ids": [
+        25469
+      ],
+      "clog_dependencies": [
+        [
+          25442
+        ]
+      ]
+    },
+    "open forestry basket": {
+      "name": "open forestry basket",
+      "item_ids": [
+        28145
+      ],
+      "clog_dependencies": [
+        [
+          28140,
+          28146
+        ]
+      ]
+    },
+    "open gold coffin": {
+      "name": "open gold coffin",
+      "item_ids": [
+        25473
+      ],
+      "clog_dependencies": [
+        [
+          25454
+        ]
+      ]
+    },
+    "open silver coffin": {
+      "name": "open silver coffin",
+      "item_ids": [
+        25472
+      ],
+      "clog_dependencies": [
+        [
+          25451
+        ]
+      ]
+    },
+    "open steel coffin": {
+      "name": "open steel coffin",
+      "item_ids": [
+        25470
+      ],
+      "clog_dependencies": [
+        [
+          25445
+        ]
+      ]
+    },
+    "ring of suffering (r)": {
+      "name": "ring of suffering (r)",
+      "item_ids": [
+        20655
+      ],
+      "clog_dependencies": [
+        [
+          6573,
+          19529
+        ]
+      ]
+    },
+    "ring of suffering (ri)": {
+      "name": "ring of suffering (ri)",
+      "item_ids": [
+        20657,
+        25248,
+        26762
+      ],
+      "clog_dependencies": [
+        [
+          6573,
+          19529
+        ]
+      ]
+    },
+    "rune defender (l)(t)": {
+      "name": "rune defender (l)(t)",
+      "item_ids": [
+        27009
+      ],
+      "clog_dependencies": [
+        [
+          8850,
+          23227
+        ]
+      ]
+    },
+    "sanguine scythe of vitur (uncharged)": {
+      "name": "sanguine scythe of vitur (uncharged)",
+      "item_ids": [
+        25741
+      ],
+      "clog_dependencies": [
+        [
+          22486,
+          25744
+        ]
+      ]
+    },
+    "sara's blessed sword (full)": {
+      "name": "sara's blessed sword (full)",
+      "item_ids": [
+        12808
+      ],
+      "clog_dependencies": [
+        [
+          11838
+        ]
+      ]
+    },
+    "strange old lockpick": {
+      "name": "strange old lockpick",
+      "item_ids": [
+        24738
+      ],
+      "clog_dependencies": [
+        [
+          24740
+        ]
+      ]
+    },
+    "trident of the seas": {
+      "name": "trident of the seas",
+      "item_ids": [
+        11907
+      ],
+      "clog_dependencies": [
+        [
+          11905
+        ],
+        [
+          11908
+        ]
+      ]
+    },
+    "trident of the seas (e)": {
+      "name": "trident of the seas (e)",
+      "item_ids": [
+        22288
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004
+        ]
+      ]
+    },
+    "trident of the swamp": {
+      "name": "trident of the swamp",
+      "item_ids": [
+        12899
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12932
+        ]
+      ]
+    },
+    "trident of the swamp (e)": {
+      "name": "trident of the swamp (e)",
+      "item_ids": [
+        22292
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004,
+          12932
+        ]
+      ]
+    },
+    "ancient mix(1)": {
+      "name": "ancient mix(1)",
+      "item_ids": [
+        26353
+      ],
+      "clog_dependencies": [
+        [
+          26231
+        ]
+      ],
+      "clog_dependencies_drop_free": []
+    },
+    "trident of the seas (full) (o)": {
+      "name": "trident of the seas (full) (o)",
+      "item_ids": [
+        33323
+      ],
+      "clog_dependencies": [
+        [
+          11905
+        ],
+        [
+          11908
+        ]
+      ]
+    },
+    "uncharged toxic trident (e) (o)": {
+      "name": "uncharged toxic trident (e) (o)",
+      "item_ids": [
+        33320
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004,
+          12932
+        ]
+      ]
+    },
+    "uncharged toxic trident (o)": {
+      "name": "uncharged toxic trident (o)",
+      "item_ids": [
+        33316
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12932
+        ]
+      ]
+    },
+    "uncharged trident (e) (o)": {
+      "name": "uncharged trident (e) (o)",
+      "item_ids": [
+        33328
+      ],
+      "clog_dependencies": [
+        [
+          11908,
+          12004
+        ]
+      ]
+    },
+    "uncharged trident (o)": {
+      "name": "uncharged trident (o)",
+      "item_ids": [
+        33434
+      ],
+      "clog_dependencies": [
+        [
+          11905
+        ],
+        [
+          11908
         ]
       ]
     },

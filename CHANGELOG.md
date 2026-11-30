@@ -1,5 +1,145 @@
 # Changelog
 
+## [1.7.0] - 2026-11-30
+
+### Collection Log Items
++ Added: 34646
++ Added: 34659
++ Added: 34661
++ Added: 34663
++ Added: 34665
++ Added: 34667
++ Added: 34669
++ Added: 34671
++ Added: 34673
++ Added: 34675
++ Added: 34677
++ Added: 34679
++ Added: 34681
++ Added: 34717
++ Added: 34719
++ Added: 34722
++ Added: 34727
++ Added: 35027
++ Added: 35029
++ Added: 35031
++ Added: 35033
+~ Changed: Baby Mole (ID 12646) - craftable_from updated
+~ Changed: Gnomish firelighter (ID 20275) - craftable_from updated
+
+### Derived Items
++ Added: amulet of glory (t)
++ Added: amulet of glory (t1)
++ Added: amulet of glory (t2)
++ Added: amulet of glory (t3)
++ Added: amulet of glory (t5)
++ Added: amulet of glory (t6)
++ Added: amulet of the damned
++ Added: ancient brew(1)
++ Added: ancient brew(2)
++ Added: ancient brew(4)
++ Added: ancient mix(1)
++ Added: ancient mix(2)
++ Added: anti-venom+(1)
++ Added: anti-venom+(2)
++ Added: anti-venom+(3)
++ Added: ascension bolts
++ Added: barrel of demonic tallow
++ Added: bastion potion(1)
++ Added: bastion potion(2)
++ Added: bastion potion(4)
++ Added: battlemage potion(1)
++ Added: battlemage potion(2)
++ Added: battlemage potion(4)
++ Added: black mask (1)
++ Added: black mask (1) (i)
++ Added: black mask (10) (i)
++ Added: black mask (2)
++ Added: black mask (2) (i)
++ Added: black mask (3)
++ Added: black mask (3) (i)
++ Added: black mask (4)
++ Added: black mask (4) (i)
++ Added: black mask (5)
++ Added: black mask (5) (i)
++ Added: black mask (6)
++ Added: black mask (6) (i)
++ Added: black mask (7)
++ Added: black mask (7) (i)
++ Added: black mask (8)
++ Added: black mask (8) (i)
++ Added: black mask (9)
++ Added: black mask (9) (i)
++ Added: blade of saeldor (c)
++ Added: blade of saeldor (inactive)
++ Added: blessed dizana's quiver (l) (broken)
++ Added: blessed dizana's quiver (l) (mangled)
++ Added: boat bottle (full)
++ Added: bow of faerdhinen (c)
++ Added: celestial signet (uncharged)
++ Added: crystal body
++ Added: crystal body (inactive)
++ Added: crystal helm
++ Added: crystal helm (inactive)
++ Added: crystal legs
++ Added: crystal legs (inactive)
++ Added: diamond ascension bolts
++ Added: diamond ascension bolts (e)
++ Added: divine bastion potion(1)
++ Added: divine bastion potion(2)
++ Added: divine bastion potion(4)
++ Added: divine battlemage potion(1)
++ Added: divine battlemage potion(2)
++ Added: divine battlemage potion(4)
++ Added: dizana's max cape (l) (broken)
++ Added: dizana's max cape (l) (mangled)
++ Added: dragon defender (l)(t)
++ Added: dragon shortsword (cr)
++ Added: echo venator bow (uncharged)
++ Added: facility bottle (full)
++ Added: giant egg sac
++ Added: holy sanguinesti staff (uncharged)
++ Added: holy scythe of vitur (uncharged)
++ Added: infernal axe (uncharged)
++ Added: infernal harpoon (uncharged)
++ Added: infernal pickaxe (uncharged)
++ Added: obligator
++ Added: onyx ascension bolts
++ Added: onyx ascension bolts (e)
++ Added: open black coffin
++ Added: open bronze coffin
++ Added: open forestry basket
++ Added: open gold coffin
++ Added: open silver coffin
++ Added: open steel coffin
++ Added: ring of suffering (r)
++ Added: ring of suffering (ri)
++ Added: rune defender (l)(t)
++ Added: sanguine scythe of vitur (uncharged)
++ Added: sara's blessed sword (full)
++ Added: strange old lockpick
++ Added: trident of the seas
++ Added: trident of the seas (e)
++ Added: trident of the seas (e) (o)
++ Added: trident of the seas (full) (o)
++ Added: trident of the seas (o)
++ Added: trident of the swamp
++ Added: trident of the swamp (e)
++ Added: trident of the swamp (e) (o)
++ Added: trident of the swamp (o)
++ Added: uncharged toxic trident (e) (o)
++ Added: uncharged toxic trident (o)
++ Added: uncharged trident (e) (o)
++ Added: uncharged trident (o)
++ Added: zorya's tome
+- Removed: dragon sword (cr)
+~ Changed: extended anti-venom+(1) - clog_dependencies, clog_dependencies_drop_free updated
+~ Changed: extended anti-venom+(2) - clog_dependencies, clog_dependencies_drop_free updated
+~ Changed: extended anti-venom+(3) - clog_dependencies, clog_dependencies_drop_free updated
+~ Changed: forgotten brew(1) - clog_dependencies, clog_dependencies_drop_free updated
+~ Changed: forgotten brew(2) - clog_dependencies, clog_dependencies_drop_free updated
+~ Changed: forgotten brew(4) - clog_dependencies, clog_dependencies_drop_free updated
+
 ## [1.6.0] - 2026-09-07
 
 ### Collection Log Items
