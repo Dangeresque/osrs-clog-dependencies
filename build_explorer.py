@@ -759,6 +759,7 @@ def main():
     resolver.build_recipe_graph(recipes)
     resolver.apply_manual_recipe_additions(recipe_additions)
     resolver.build_variant_relationships(primary_ids, all_ids)
+    resolver.link_page_siblings(all_ids, page_ids, shop_buyable_names)
 
     # Same second pass generate_output_json uses, so the explorer's
     # "unless drops count" badge can't disagree with the shipped data

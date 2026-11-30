@@ -792,6 +792,96 @@ class DependencyResolver:
 
         print(f"  Total: Added {variants_added} variant items, updated {variants_updated} existing items")
 
+    def link_page_siblings(
+        self,
+        all_ids: Dict[str, List[int]],
+        page_ids: Dict[str, List[int]],
+        shop_buyable_names: Set[str]
+    ):
+        """
+        Tie items without a recipe to the other items on their wiki page.
+
+        The wiki puts the states of one item on one page, but how to get from
+        one state to another is often only described in prose: charging a
+        trident, imbuing a ring, decanting a potion. Such a state has no recipe
+        and would pass for a base material, when in fact it can only come from
+        another item on its page. So it is given one recipe per page sibling.
+
+        This only applies if every sibling with a known origin needs clog items.
+        One that doesn't could be a clog-free way to get this item.
+
+        Must run after build_variant_relationships().
+        """
+        linked = 0
+        while True:
+            links = self._find_page_links(all_ids, page_ids, shop_buyable_names)
+            if not links:
+                break
+
+            for name, siblings in links.items():
+                self.recipes_by_item[name] = [[sibling] for sibling in sorted(siblings)]
+                if siblings & self.clog_names.keys():
+                    self.clog_variant_names.add(name)
+
+            # Restricting an item restricts what is made from it, which can in
+            # turn have page siblings without a recipe, so look again.
+            self._invalidate()
+            linked += len(links)
+
+        print(f"  Linked {linked} items without a recipe to their wiki page siblings")
+
+    def _find_page_links(
+        self,
+        all_ids: Dict[str, List[int]],
+        page_ids: Dict[str, List[int]],
+        shop_buyable_names: Set[str]
+    ) -> Dict[str, Set[str]]:
+        """
+        Items to be linked by link_page_siblings() as the recipe graph stands,
+        with the siblings each can come from.
+        """
+        names_by_id: Dict[int, Set[str]] = defaultdict(set)
+        for name, ids in all_ids.items():
+            for item_id in ids:
+                names_by_id[item_id].add(name)
+
+        used_as_material = {
+            material for recipes in self.recipes_by_item.values()
+            for recipe in recipes for material in recipe
+        }
+
+        def has_known_origin(name: str) -> bool:
+            return name in self.clog_names or bool(self.recipes_by_item.get(name))
+
+        siblings_by_name: Dict[str, List[Set[str]]] = defaultdict(list)
+        for ids in page_ids.values():
+            names = {name for item_id in ids for name in names_by_id[item_id]}
+            for name in names:
+                siblings_by_name[name].append({n for n in names - {name} if has_known_origin(n)})
+
+        links: Dict[str, Set[str]] = {}
+        for name, sibling_groups in sorted(siblings_by_name.items()):
+            if (has_known_origin(name) or self._fixed_dep_sets(name) != [frozenset()]
+                    or name in shop_buyable_names):
+                continue
+            # The name can be on several pages. One where it has no siblings
+            # could be a different item that has nothing to do with them.
+            if not all(sibling_groups):
+                continue
+            siblings = set().union(*sibling_groups)
+            if not all(self.is_item_restricted(sibling) for sibling in siblings):
+                continue
+            # Just another name for a clog item or for one of the siblings
+            ids = set(all_ids[name])
+            if ids & self.clog_items.keys() or any(ids <= set(all_ids.get(s, [])) for s in siblings):
+                continue
+            # An ingredient of its siblings, rather than something made from them
+            if name in used_as_material and any(self._is_made_from(s, name) for s in siblings):
+                continue
+            links[name] = siblings
+
+        return links
+
     def _process_variant_patterns(
         self,
         base_name: str,
@@ -2133,6 +2223,7 @@ def main():
     resolver.build_recipe_graph(recipes)
     resolver.apply_manual_recipe_additions(recipe_additions)
     resolver.build_variant_relationships(primary_ids, all_ids)  # Pass both primary and all IDs for variant lookup
+    resolver.link_page_siblings(all_ids, page_ids, shop_buyable_names)
 
     # Second resolver over the same (already patched) recipe graph, with every
     # drop-obtainable non-clog item treated as free. Its answers ship alongside

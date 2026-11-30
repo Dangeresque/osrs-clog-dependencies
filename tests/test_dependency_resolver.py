@@ -120,5 +120,79 @@ class CycleTest(unittest.TestCase):
                 self.assertTrue(resolver.has_tradeable_clog_gated_intermediate(name, {"sold part"}))
 
 
+class PageSiblingTest(unittest.TestCase):
+    def link(self, resolver, pages, shop=frozenset()):
+        """pages: {page: {name: [item_id, ...]}}"""
+        all_ids, page_ids = {}, {}
+        for page, names in pages.items():
+            for name, ids in names.items():
+                all_ids[name] = sorted(set(all_ids.get(name, []) + ids))
+                page_ids[page] = sorted(set(page_ids.get(page, []) + ids))
+        resolver.link_page_siblings(all_ids, page_ids, set(shop))
+
+    def sets(self, resolver, name):
+        return [set(s) for s in resolver.find_all_minimum_clog_dependency_sets(name)]
+
+    def test_state_without_a_recipe_needs_what_its_sibling_needs(self):
+        resolver = make_resolver({"trident": 1, "fang": 2}, {"toxic trident": [["trident", "fang"]]})
+        self.link(resolver, {"page": {"toxic trident": [10], "trident of the swamp": [11]}})
+        self.assertEqual(self.sets(resolver, "trident of the swamp"), [{1, 2}])
+
+    def test_any_one_sibling_is_enough(self):
+        resolver = make_resolver({"full trident": 1, "uncharged trident": 2}, {})
+        self.link(resolver, {"page": {"full trident": [1], "uncharged trident": [2], "trident": [10]}})
+        self.assertEqual(self.sets(resolver, "trident"), [{1}, {2}])
+        # Another state of a clog item, so a drop must not make it free
+        self.assertIn("trident", resolver.clog_variant_names)
+
+    def test_what_is_made_from_the_state_follows(self):
+        resolver = make_resolver({"trident": 1}, {"trident (o)": [["charged trident", "kit"]]})
+        self.assertEqual(self.sets(resolver, "trident (o)"), [])
+        self.link(resolver, {"page": {"trident": [1], "charged trident": [10]}})
+        self.assertEqual(self.sets(resolver, "trident (o)"), [{1}])
+
+    def test_linking_one_page_can_restrict_items_on_another(self):
+        # brew(2) is only restricted once linked, which restricts mix(2), whose
+        # page has another state without a recipe
+        resolver = make_resolver({"shard": 1}, {"brew(3)": [["shard"]], "mix(2)": [["brew(2)", "caviar"]]})
+        self.link(resolver, {
+            "ancient mix": {"mix(1)": [20], "mix(2)": [21]},
+            "ancient brew": {"brew(2)": [10], "brew(3)": [11]},
+        })
+        self.assertEqual(self.sets(resolver, "mix(1)"), [{1}])
+
+    def assert_not_linked(self, resolver, pages, name, shop=frozenset()):
+        before = resolver.recipes_by_item.get(name)
+        self.link(resolver, pages, shop)
+        self.assertEqual(resolver.recipes_by_item.get(name), before)
+
+    def test_clog_free_sibling_leaves_it_free(self):
+        resolver = make_resolver({"gem": 1}, {"ring (e)": [["gem"]], "ring (i)": [["gold"]]})
+        self.assert_not_linked(resolver, {"p": {"ring (e)": [10], "ring (i)": [11], "ring": [12]}}, "ring")
+
+    def test_shop_item_is_left_free(self):
+        resolver = make_resolver({"gem": 1}, {"ring (e)": [["gem"]]})
+        self.assert_not_linked(resolver, {"p": {"ring (e)": [10], "ring": [12]}}, "ring", shop={"ring"})
+
+    def test_existing_recipe_is_kept(self):
+        resolver = make_resolver({"gem": 1}, {"ring (e)": [["gem"]], "ring": [["gem", "gold"]]})
+        self.assert_not_linked(resolver, {"p": {"ring (e)": [10], "ring": [12]}}, "ring")
+
+    def test_ingredient_of_its_sibling_is_left_free(self):
+        resolver = make_resolver({"gem": 1}, {"ring (e)": [["ring", "gem"]]})
+        self.assert_not_linked(resolver, {"p": {"ring (e)": [10], "ring": [12]}}, "ring")
+
+    def test_unrelated_page_with_the_same_item_name_leaves_it_free(self):
+        resolver = make_resolver({"rocky": 1}, {})
+        self.assert_not_linked(resolver, {"rocky": {"rocky": [1], "red": [10]}, "red": {"red": [11]}}, "red")
+
+    def test_second_name_for_the_same_item_is_not_linked(self):
+        resolver = make_resolver({"axe": 1, "head": 2}, {"felling axe": [["axe"]]})
+        self.assert_not_linked(
+            resolver, {"p": {"felling axe": [10, 11], "2h axe": [10]}}, "2h axe")
+        self.assert_not_linked(
+            resolver, {"p": {"head": [2, 12], "head (clue)": [2]}}, "head (clue)")
+
+
 if __name__ == "__main__":
     unittest.main()

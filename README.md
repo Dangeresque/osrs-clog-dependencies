@@ -18,6 +18,10 @@ Two more wiki `bucket` tables feed the output, both as plain booleans - which sh
 
 Clog items and their variants are never treated as drop-obtainable: getting one as a drop is the act that fills the log slot.
 
+### States without a recipe
+
+The wiki puts every state of an item on one page, but charging, imbuing or decanting it is often not recorded as a recipe. An item that has no recipe, isn't sold in a shop, and only shares its page with items that need clog items is treated as made from any one of those items (e.g. Trident of the swamp from the uncharged toxic trident).
+
 ## Usage
 
 Dependencies are managed with [`uv`](https://docs.astral.sh/uv/). Run `uv sync` once, then prefix commands with `uv run`:
